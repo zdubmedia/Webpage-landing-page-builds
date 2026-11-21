@@ -40,16 +40,21 @@
   Array.prototype.forEach.call(document.querySelectorAll('.hero h1, main section:not(.hero) h2'), splitWords);
 
   // 2. Scrolling section labels ------------------------------------------------
-  // Same speed for every label, whatever its length: about 1.4 letter-heights
-  // a second. The track is two identical halves and loops after one half.
-  var MARQUEE_SPEED = 1.39; // in ems (letter-heights) per second, the pace of the first version
+  // Same speed across the screen for every label, whatever its length or size:
+  // about 1.4 full-size letter-heights a second. A label can be shrunk with
+  // --fx-scale and nudged faster with data-speed (1.15 = 15% faster).
+  // The track is two identical halves and loops after one half.
+  var MARQUEE_SPEED = 1.39; // in full-size ems per second, the pace of the first version
   function paceMarquees() {
     Array.prototype.forEach.call(document.querySelectorAll('.fx-marquee-track'), function (track) {
       var first = track.firstElementChild;
       if (!first) return;
-      var em = parseFloat(getComputedStyle(first).fontSize) || 100;
+      var box = track.parentNode;
+      var scale = parseFloat(getComputedStyle(box).getPropertyValue('--fx-scale')) || 1;
+      var boost = parseFloat(box.getAttribute('data-speed')) || 1;
+      var em = (parseFloat(getComputedStyle(first).fontSize) || 100) / scale;
       var half = track.scrollWidth / 2;
-      track.style.animationDuration = (half / (em * MARQUEE_SPEED)).toFixed(2) + 's';
+      track.style.animationDuration = (half / (em * MARQUEE_SPEED * boost)).toFixed(2) + 's';
     });
   }
   paceMarquees();
