@@ -12,11 +12,17 @@
 
 :root { --fx-ease: cubic-bezier(.19, 1, .22, 1); }
 
-/* The site's existing fade-ups, on the same slow-out curve as everything else */
+/* The site's own scroll-in animations (cards, boxes and text fading up, set
+   up in styles.css and motion.js) keep their original gentle timing. The only
+   change is a slightly longer rise, so they hold their own next to the bigger
+   effects. Don't put these on --fx-ease: that curve does most of its movement
+   in the first tenth of a second, which makes a small fade look like a pop. */
 .js.fx-on .reveal {
-  transition: opacity .9s var(--fx-ease), transform .9s var(--fx-ease);
+  transform: translateY(26px);
+  transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
   transition-delay: var(--d, 0ms);
 }
+.js.fx-on .reveal.in { transform: none; }
 
 /* 1. Headline words rise --------------------------------------------------- */
 .fx-w {

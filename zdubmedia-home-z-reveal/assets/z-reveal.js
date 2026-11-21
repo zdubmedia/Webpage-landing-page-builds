@@ -233,8 +233,9 @@
     }
 
     // Start the section's own fade-ins and count-ups as it comes into view:
-    // when the Z begins to fill, or for a solid-colour Z, when it begins to clear.
-    var showing = g.tint ? k > 0.14 : f > 0.03;
+    // when the Z begins to fill, or for a solid-colour Z, once the colour has
+    // mostly cleared, so they aren't over before you can see them.
+    var showing = g.tint ? k > 0.4 : f > 0.03;
     if (!g.played && showing && window.zdubMotion && window.zdubMotion.play) {
       g.played = true;
       window.zdubMotion.play(g.section);
