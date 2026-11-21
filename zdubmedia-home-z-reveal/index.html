@@ -17,6 +17,7 @@
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.zdubMotion)document.documentElement.classList.remove('js');},2500);</script>
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/z-reveal.css">
+  <link rel="stylesheet" href="assets/fx.css">
 
   <!-- PLACEHOLDER: META PIXEL -->
   <!-- Paste the Meta Pixel base code here when it's ready. Leave empty until then. -->
@@ -45,7 +46,11 @@
   </div><!-- /.top -->
 
     <!-- Z REVEAL: any section with data-z-from is opened by the logo Z (assets/z-reveal.js).
-         data-z-from is the colour of the section above it: navy, white or paper. -->
+         data-z-from is the colour of the section above it: navy, white or paper.
+         Used twice: into the first section and into the calendar.
+         OTHER EFFECTS (assets/fx.js, fx.css): headline words rise, the marquee,
+         the offer card that grows (data-fx="grow"), the question list that lights
+         the one you're reading (data-fx="focus"), and the footer wordmark. -->
 
     <!-- PROOF: the problem -->
     <section class="on-light" data-z-from="navy">
@@ -91,7 +96,7 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="paper" data-z-from="white" data-z-tint="navy">
+    <section class="paper">
       <div class="wrap">
         <p class="kicker">How it works</p>
         <h2>How the 2-week trial works</h2>
@@ -113,42 +118,10 @@
       </div>
     </section>
 
-    <!-- OBJECTIONS -->
-    <section class="dark" data-z-from="paper">
-      <div class="wrap">
-        <p class="kicker">Before you book</p>
-        <h2>What owners ask me first</h2>
-        <div class="qa">
-          <article>
-            <h3>"I've paid an agency before and got nothing."</h3>
-            <p>That's why the first two weeks are free. You watch the posts go up and the ads go live before you pay me a dollar, so you're judging work you've seen instead of a pitch.</p>
-          </article>
-          <article>
-            <h3>"Is it really free? What's the catch?"</h3>
-            <p>My work is free for two weeks. The ads run from your own Meta ad account and you set the budget, so that money goes to Meta, not to me. The account is yours either way.</p>
-          </article>
-          <article>
-            <h3>"Can two weeks tell me anything?"</h3>
-            <p>Two weeks shows you the quality of the content, how fast I work, and early numbers from the ads, like who's clicking and what it costs to reach people in your area. It won't show the full sales cycle on a $10,000 job, and I won't pretend it does. It's enough to decide whether you want to keep going.</p>
-          </article>
-          <article>
-            <h3>"I don't have time to make content."</h3>
-            <p>You don't need to. I make it and post it. I need access to your pages and ad account, plus photos or videos of your work when you have them.</p>
-          </article>
-          <article>
-            <h3>"Why not just buy leads from Angi or Google?"</h3>
-            <p>Shared lead sites send the same customer to several businesses, so you end up competing on price. Ads in your own name bring people to you, and your content is what they see when they check you out.</p>
-          </article>
-          <article>
-            <h3>"What won't this fix?"</h3>
-            <p>It won't answer your phone, follow up with leads or set your prices. If calls come in and nobody picks up, ads just make that more expensive. If I think that's the real problem, I'll tell you on the call.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- WHO IT'S FOR -->
-    <section class="paper" data-z-from="navy">
+    <section class="paper who">
+      <!-- Marquee: the business types from the "good fit" list below. Two copies make the loop seamless. -->
+      <div class="fx-marquee" aria-hidden="true"><div class="fx-marquee-track"><span>Contractors</span><span>Remodelers</span><span>Pool companies</span><span>Landscape companies</span><span>Med spas</span><span>Dental practices</span><span>Contractors</span><span>Remodelers</span><span>Pool companies</span><span>Landscape companies</span><span>Med spas</span><span>Dental practices</span></div></div>
       <div class="wrap">
         <p class="kicker">Is this you?</p>
         <h2>Who this is for</h2>
@@ -175,7 +148,7 @@
     </section>
 
     <!-- OFFER -->
-    <section class="dark" data-z-from="paper">
+    <section class="dark" data-fx="grow" data-fx-from="paper">
       <div class="wrap narrow">
         <p class="kicker">The offer</p>
         <h2>Two weeks of content and Meta ads, free</h2>
@@ -205,6 +178,40 @@
       </div>
     </section>
 
+    <!-- OBJECTIONS -->
+    <section class="dark">
+      <div class="wrap">
+        <p class="kicker">Before you book</p>
+        <h2>What owners ask me first</h2>
+        <div class="qa" data-fx="focus">
+          <article>
+            <h3>"I've paid an agency before and got nothing."</h3>
+            <p>That's why the first two weeks are free. You watch the posts go up and the ads go live before you pay me a dollar, so you're judging work you've seen instead of a pitch.</p>
+          </article>
+          <article>
+            <h3>"Is it really free? What's the catch?"</h3>
+            <p>My work is free for two weeks. The ads run from your own Meta ad account and you set the budget, so that money goes to Meta, not to me. The account is yours either way.</p>
+          </article>
+          <article>
+            <h3>"Can two weeks tell me anything?"</h3>
+            <p>Two weeks shows you the quality of the content, how fast I work, and early numbers from the ads, like who's clicking and what it costs to reach people in your area. It won't show the full sales cycle on a $10,000 job, and I won't pretend it does. It's enough to decide whether you want to keep going.</p>
+          </article>
+          <article>
+            <h3>"I don't have time to make content."</h3>
+            <p>You don't need to. I make it and post it. I need access to your pages and ad account, plus photos or videos of your work when you have them.</p>
+          </article>
+          <article>
+            <h3>"Why not just buy leads from Angi or Google?"</h3>
+            <p>Shared lead sites send the same customer to several businesses, so you end up competing on price. Ads in your own name bring people to you, and your content is what they see when they check you out.</p>
+          </article>
+          <article>
+            <h3>"What won't this fix?"</h3>
+            <p>It won't answer your phone, follow up with leads or set your prices. If calls come in and nobody picks up, ads just make that more expensive. If I think that's the real problem, I'll tell you on the call.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- BOOKING -->
     <section id="book" class="booking dark" data-z-from="navy" data-z-tint="mint" style="border-top:1px solid var(--navy-line)">
       <div class="wrap narrow">
@@ -220,6 +227,8 @@
     </section>
 
   </main>
+
+  <div class="fx-wordmark" aria-hidden="true"><span>Z Dub Media</span></div>
 
   <footer class="site-footer">
     <div class="wrap">
@@ -244,7 +253,8 @@
     })();
   </script>
 
-  <!-- Z reveal between sections. Must load before motion.js. -->
+  <!-- Effects, then the Z reveal. Both must load before motion.js. -->
+  <script src="assets/fx.js" defer></script>
   <script src="assets/z-reveal.js" defer></script>
   <script src="assets/motion.js" defer></script>
 

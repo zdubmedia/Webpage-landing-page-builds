@@ -9,14 +9,15 @@
   }
 
   // Things that fade up as they scroll in. The hero is left alone so it shows instantly.
+  // (Sections can sit inside the Z reveal's wrappers, so these match any depth under main.)
   var selectors = [
-    'main > section:not(.hero) .kicker',
-    'main > section:not(.hero) h2',
-    'main > section:not(.hero) .lede',
+    'main section:not(.hero) .kicker',
+    'main section:not(.hero) h2',
+    'main section:not(.hero) .lede',
     '.big-stat', '.pull', '.evidence-intro', '.ev', '.evidence-close',
     '.steps li', '.qa article', '.fit > div',
     '.plan-col', '.plan-arrow', '.offer-card li', '.fine',
-    'main > section:not(.hero) .cta', '.cal-box',
+    'main section:not(.hero) .cta', '.cal-box',
     '.next-steps li'
   ];
   var els = document.querySelectorAll(selectors.join(','));

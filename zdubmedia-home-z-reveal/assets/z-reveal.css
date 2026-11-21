@@ -79,6 +79,11 @@
 /* The section above a Z ends close to it, so the Z comes up sooner. */
 .z-on .z-before { padding-bottom: 28px; }
 
+/* The hero fills the first screen, so the first Z stays out of sight until
+   you scroll. */
+.z-on .top { min-height: 100vh; display: flex; flex-direction: column; }
+.z-on .top .hero { flex: 1 0 auto; display: flex; align-items: center; }
+
 /* Measures the full screen height, including under a phone's address bar. */
 .z-probe {
   position: fixed; top: 0; left: 0; width: 0;
@@ -86,6 +91,7 @@
   visibility: hidden; pointer-events: none;
 }
 @supports (height: 100lvh) {
+  .z-on .top { min-height: 100lvh; }
   .z-probe { height: 100lvh; }
   .z-tint { height: 100lvh; }
 }
