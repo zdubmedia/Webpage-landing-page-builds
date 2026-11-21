@@ -48,13 +48,15 @@
     <!-- Z REVEAL: any section with data-z-from is opened by the logo Z (assets/z-reveal.js).
          data-z-from is the colour of the section above it: navy, white or paper.
          Used twice: into the first section and into the calendar.
-         OTHER EFFECTS (assets/fx.js, fx.css): headline words rise, the marquee,
+         data-z-tint="mint" fills the Z solid mint before it opens.
+         OTHER EFFECTS (assets/fx.js, fx.css): headline words rise, the scrolling
+         section labels (.fx-marquee, six copies twice over so the loop is seamless),
          the offer card that grows (data-fx="grow"), the question list that lights
          the one you're reading (data-fx="focus"), and the footer wordmark. -->
 
     <!-- PROOF: the problem -->
-    <section class="on-light" data-z-from="navy">
-      <div class="wrap narrow">
+    <section class="on-light" data-z-from="navy" data-z-tint="mint">
+      <div class="wrap narrow stat-wrap">
         <div class="big-stat">
           <div class="num"><span data-count="92">92</span>%</div>
           <div class="meter" aria-hidden="true"><span style="--to:92%"></span></div>
@@ -62,8 +64,12 @@
           <p class="source">Source: Housecall Pro, 2025 survey of 1,040 US homeowners.</p>
           <!-- Source URL (kept off the page on purpose, no exits): https://www.housecallpro.com/resources/home-service-customer-service-report-trends-statistics/ -->
         </div>
+      </div>
 
-        <p class="kicker">What your customers see</p>
+      <div class="fx-marquee" aria-hidden="true"><div class="fx-marquee-track"><span>What your customers see</span><span>What your customers see</span><span>What your customers see</span><span>What your customers see</span><span>What your customers see</span><span>What your customers see</span><span>What your customers see</span><span>What your customers see</span><span>What your customers see</span><span>What your customers see</span><span>What your customers see</span><span>What your customers see</span></div></div>
+
+      <div class="wrap narrow">
+        <p class="kicker sr-only">What your customers see</p>
         <h2>Before someone spends $10,000 with you, they look you up</h2>
         <p class="lede">They got your name from a friend, an ad or a search. Before they call, they open your Instagram and Facebook, and if the last post is from spring or it's all stock photos with nobody in them, they move on to the next name.</p>
         <p class="pull">You never find out you were in the running.</p>
@@ -96,9 +102,10 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="paper">
+    <section class="paper has-marquee">
+      <div class="fx-marquee" aria-hidden="true"><div class="fx-marquee-track"><span>How it works</span><span>How it works</span><span>How it works</span><span>How it works</span><span>How it works</span><span>How it works</span><span>How it works</span><span>How it works</span><span>How it works</span><span>How it works</span><span>How it works</span><span>How it works</span></div></div>
       <div class="wrap">
-        <p class="kicker">How it works</p>
+        <p class="kicker sr-only">How it works</p>
         <h2>How the 2-week trial works</h2>
         <ol class="steps">
           <li>
@@ -119,11 +126,10 @@
     </section>
 
     <!-- WHO IT'S FOR -->
-    <section class="paper who">
-      <!-- Marquee: the business types from the "good fit" list below. Two copies make the loop seamless. -->
-      <div class="fx-marquee" aria-hidden="true"><div class="fx-marquee-track"><span>Contractors</span><span>Remodelers</span><span>Pool companies</span><span>Landscape companies</span><span>Med spas</span><span>Dental practices</span><span>Contractors</span><span>Remodelers</span><span>Pool companies</span><span>Landscape companies</span><span>Med spas</span><span>Dental practices</span></div></div>
+    <section class="paper has-marquee">
+      <div class="fx-marquee" aria-hidden="true"><div class="fx-marquee-track"><span>Is this you?</span><span>Is this you?</span><span>Is this you?</span><span>Is this you?</span><span>Is this you?</span><span>Is this you?</span><span>Is this you?</span><span>Is this you?</span><span>Is this you?</span><span>Is this you?</span><span>Is this you?</span><span>Is this you?</span></div></div>
       <div class="wrap">
-        <p class="kicker">Is this you?</p>
+        <p class="kicker sr-only">Is this you?</p>
         <h2>Who this is for</h2>
         <div class="fit">
           <div class="yes">
@@ -148,9 +154,10 @@
     </section>
 
     <!-- OFFER -->
-    <section class="dark" data-fx="grow" data-fx-from="paper">
+    <section class="dark has-marquee" data-fx="grow" data-fx-from="paper">
+      <div class="fx-marquee no-line" aria-hidden="true"><div class="fx-marquee-track"><span>The offer</span><span>The offer</span><span>The offer</span><span>The offer</span><span>The offer</span><span>The offer</span><span>The offer</span><span>The offer</span><span>The offer</span><span>The offer</span><span>The offer</span><span>The offer</span></div></div>
       <div class="wrap narrow">
-        <p class="kicker">The offer</p>
+        <p class="kicker sr-only">The offer</p>
         <h2>Two weeks of content and Meta ads, free</h2>
         <div class="offer-card">
           <div class="plan">
@@ -179,9 +186,10 @@
     </section>
 
     <!-- OBJECTIONS -->
-    <section class="dark">
+    <section class="dark has-marquee">
+      <div class="fx-marquee" aria-hidden="true"><div class="fx-marquee-track"><span>Before you book</span><span>Before you book</span><span>Before you book</span><span>Before you book</span><span>Before you book</span><span>Before you book</span><span>Before you book</span><span>Before you book</span><span>Before you book</span><span>Before you book</span><span>Before you book</span><span>Before you book</span></div></div>
       <div class="wrap">
-        <p class="kicker">Before you book</p>
+        <p class="kicker sr-only">Before you book</p>
         <h2>What owners ask me first</h2>
         <div class="qa" data-fx="focus">
           <article>

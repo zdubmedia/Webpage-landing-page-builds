@@ -39,6 +39,23 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('.hero h1, main section:not(.hero) h2'), splitWords);
 
+  // 2. Scrolling section labels ------------------------------------------------
+  // Same speed for every label, whatever its length: about 1.4 letter-heights
+  // a second. The track is two identical halves and loops after one half.
+  var MARQUEE_SPEED = 1.39; // in ems (letter-heights) per second, the pace of the first version
+  function paceMarquees() {
+    Array.prototype.forEach.call(document.querySelectorAll('.fx-marquee-track'), function (track) {
+      var first = track.firstElementChild;
+      if (!first) return;
+      var em = parseFloat(getComputedStyle(first).fontSize) || 100;
+      var half = track.scrollWidth / 2;
+      track.style.animationDuration = (half / (em * MARQUEE_SPEED)).toFixed(2) + 's';
+    });
+  }
+  paceMarquees();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paceMarquees);
+  window.addEventListener('load', paceMarquees);
+
   // 3. The offer grows ----------------------------------------------------------
   // The section comes in as a rounded card, narrower than the page, and widens
   // to full width as it rises.
