@@ -1,0 +1,109 @@
+/* Z reveal: the logo Z sits between sections, fills with the next section's
+   title card as you scroll, then opens to full screen.
+   Everything here is scoped to .z-on, which z-reveal.js adds only when the
+   effect is running. Without it, .z-card is a plain wrapper and the page
+   looks exactly as it did before. */
+
+.z-gate {
+  --z-vh: 100vh;
+  --z-travel: 90vh;
+  position: relative;
+  height: calc(var(--z-vh) + var(--z-travel));
+  background: var(--z-from);
+}
+@supports (height: 100lvh) {
+  .z-gate { --z-vh: 100lvh; }
+}
+@media (max-width: 759px) {
+  .z-gate { --z-travel: 75vh; }
+}
+
+.z-stage {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  height: var(--z-vh);
+  overflow: hidden;
+  background: var(--z-from);
+}
+
+/* The outline Z */
+.z-outline {
+  position: absolute;
+  overflow: visible;
+  color: var(--z-stroke);
+  pointer-events: none;
+}
+.z-outline polygon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: miter;
+}
+
+/* The window: clipped to the Z, then morphed out to the full stage */
+.z-window {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+.z-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--z-to);
+  color: var(--z-ink);
+}
+
+/* Where each gate comes from (the section above it) */
+.z-from-navy  { --z-from: var(--navy);  --z-stroke: var(--mint); }
+.z-from-white { --z-from: var(--white); --z-stroke: var(--navy); }
+.z-from-paper { --z-from: var(--paper); --z-stroke: var(--navy); }
+
+/* What the Z fills with (the title card of the section below it) */
+.z-to-navy  { --z-to: var(--navy);  --z-ink: var(--white); --z-kicker: var(--mint); }
+.z-to-white { --z-to: var(--white); --z-ink: var(--ink);   --z-kicker: var(--teal); }
+.z-to-paper { --z-to: var(--paper); --z-ink: var(--ink);   --z-kicker: var(--teal); }
+.z-to-mint  {
+  --z-to: linear-gradient(140deg, var(--mint-light) 0%, var(--mint) 48%, var(--teal) 100%);
+  --z-ink: var(--navy);
+  --z-kicker: var(--navy);
+}
+
+/* The title card inside the window */
+.z-on .z-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  will-change: transform;
+}
+.z-on .z-card .kicker { color: var(--z-kicker); margin-bottom: 18px; }
+.z-on .z-card h2 {
+  font-size: clamp(36px, 8.4vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  max-width: 15ch;
+  margin: 0;
+  color: inherit;
+}
+.z-on .z-card .lede {
+  color: inherit;
+  opacity: .82;
+  max-width: 34ch;
+  margin: 20px 0 0;
+}
+.z-on .z-card .big-stat {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* The section under a card has already had its title shown */
+.z-on .z-gate + section { padding-top: 48px; }
+@media (min-width: 760px) {
+  .z-on .z-gate + section { padding-top: 64px; }
+}
