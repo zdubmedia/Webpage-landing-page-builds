@@ -34,15 +34,18 @@ If they checked the texting box, they said yes to texts. If they didn't, call or
 **Text Zach** to change prices, hours, services, the Black Friday special, FAQ answers or anything else on the page. Most changes take a few minutes.
 
 ## Things we still need from you
-- Your prices (first session, weekly regulars) and the Black Friday details and end date
-- The days and hours you work, and how far you'll drive
-- Is the meet-and-greet free? What happens if a dog isn't ready to step on?
-- Size, age and vaccine requirements, and whether owners need to be home
-- How fast you can usually reply (so we can promise it on the page)
+- Your Go High Level booking calendar embed code and your regular hours (is your Google Calendar connected?)
+- Is payment taken when people book, or at the session?
+- Can owners watch the first session, and do they need to be home after that?
+- Your cleaning routine between dogs
+- Size or age limits, and your vaccine and intake rules
+- What happens if a dog isn't ready to step on?
+- Would you offer "Not comfy yet after Kickstart? One more intro session is on us."? (only if you want to)
+- Your credentials: pet first aid or CPR training, insurance
+- Do you offer a free meet-and-greet or quick call?
+- Are you happy with your story on the page, the name "Lap One" for the first visit, and "about $50 a session"?
 - OK to show the photo with Adan? Which husky is Kira and which is Kiko?
-- Permission from the owners of the client dogs in the photos
-- New reviews as they come in (Google or Facebook), plus Brianne's OK to quote her note about Kymber
-- Your booking calendar link, if you use one (Square, Calendly or similar)
-- An intro video, if you'd like one on the page
+- Permission from the owners of the client dogs in the photos, and Brianne's OK to quote her note about Kymber
+- New reviews as they come in (Google or Facebook)
 
 Happy PawZ, Healthy Strides!

@@ -144,6 +144,10 @@
     });
     $$('[data-after-sale]').forEach(function (el) { el.hidden = saleOn; });
 
+    // Lines that wait on an answer from Emelyn: data-needs="key" stays hidden until confirmed[key] is true in site-config.js
+    var ok = CFG.confirmed || {};
+    $$('[data-needs]').forEach(function (el) { if (ok[el.getAttribute('data-needs')] === true) el.hidden = false; });
+
     // Credentials Emelyn has confirmed (site-config.js) join the trust list
     var tl = $('#trustList');
     if (tl && Array.isArray(CFG.credentials)) {
@@ -179,6 +183,7 @@
       list.innerHTML = '';
       CFG.services.forEach(function (s) {
         if (s && s.until && caToday() > s.until) return;     // dated options (Black Friday packs) drop off after their last day
+        if (s && s.after && caToday() <= s.after) return;    // ...and the regular packs join the day after
         var label = typeof s === 'string' ? s : s.label;
         var l = document.createElement('label'); l.className = 'check';
         var i = document.createElement('input'); i.type = 'checkbox'; i.value = label;
@@ -294,6 +299,12 @@
     if (pc && pc.hidden) { pc.hidden = false; pc.classList.add('plan--ghost'); }
 
     var items = [];
+    // Hidden lines that wait on an answer: show them dashed, with a note, in review mode only
+    $$('[data-needs]').forEach(function (el) {
+      if (!el.hidden) return;
+      el.hidden = false; el.classList.add('needs-preview');
+      if (!el.hasAttribute('data-confirm')) el.setAttribute('data-confirm', 'Hidden on the live page until confirmed: ' + (el.getAttribute('data-needs-note') || el.getAttribute('data-needs')));
+    });
     $$('[data-confirm]').forEach(function (el) {
       var key = el.getAttribute('data-confirm-key');
       if (key && has(get(key))) return;
@@ -302,13 +313,15 @@
       note.className = 'confirm-note';
       note.textContent = ' ' + text;
       if (el.tagName === 'BUTTON') el.parentNode.insertBefore(note, el.nextSibling);
+      else if (el.tagName === 'DETAILS') el.insertBefore(note, el.firstElementChild.nextSibling);
       else if (el.matches('li, .card, .meet__story, .reviews')) el.insertBefore(note, el.firstChild);
       else el.appendChild(note);
       items.push({ text: text, note: note });
     });
     // Config-only items with no spot on the page
-    if (!has(CFG.calendarEmbed)) items.push({ text: 'Booking platform for the calendar embed (config.calendarEmbed)' });
-    if (!has((CFG.vsl || {}).src)) items.push({ text: 'Intro video (assets/video/intro.mp4, config.vsl.src)' });
+    if (!has(CFG.calendarEmbed)) items.push({ text: 'Go High Level calendar embed code (config.calendarEmbed). Until then the request form stands in' });
+    if (!CFG.confirmed || CFG.confirmed.nervousDogPromise !== true) items.push({ text: 'Nervous-dog promise under Kickstart ("Not comfy yet after Kickstart? One more intro session is on us.") is left out until Zach and Emelyn approve it' });
+    if (!has((CFG.vsl || {}).src)) items.push({ text: 'Intro video (config.vsl.src)' });
     if (CFG.freeMeetAndGreet == null) items.push({ text: 'Is the meet-and-greet free? (config.freeMeetAndGreet)' });
     items.push({ text: 'AI footage (opener + How it works films) shows an AI dog modeled on a client dog, and the opener and Lap 2 show an AI Emelyn. Get her OK. Lap 2 clip still needs an export without the caption text' });
     items.push({ text: 'Owner permission for every client dog photo' });
@@ -667,14 +680,17 @@
     });
   }
 
-  /* ---------- CTA: land on #book and focus it ---------- */
+  /* ---------- CTA: land on the booking calendar (#booknow) and focus it ---------- */
   function ctas() {
-    $$('a[href="#book"]').forEach(function (a) {
+    $$('a[href="#booknow"], a[href="#book"]').forEach(function (a) {
       a.addEventListener('click', function (e) {
-        var book = $('#book'); if (!book) return;
+        var id = a.getAttribute('href').slice(1);
+        var book = document.getElementById(id); if (!book) return;
         e.preventDefault();
         book.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
-        if (history.replaceState) history.replaceState(null, '', '#book');
+        if (history.replaceState) history.replaceState(null, '', '#' + id);
+        // long smooth scrolls can end short when lazy pictures load on the way down: one quiet correction
+        setTimeout(function () { var t = book.getBoundingClientRect().top; if (Math.abs(t) > 40) book.scrollIntoView({ behavior: 'auto', block: 'start' }); }, REDUCED ? 0 : 1200);
         setTimeout(function () { book.focus({ preventScroll: true }); }, REDUCED ? 0 : 700);
         if (window.fbq) window.fbq('trackCustom', 'CTAClick', { location: a.getAttribute('data-cta') || '' });
       });

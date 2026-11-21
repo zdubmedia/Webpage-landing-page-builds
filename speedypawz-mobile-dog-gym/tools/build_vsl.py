@@ -1,7 +1,7 @@
 """Speedy PawZ landing-page VSL, placeholder build (script v1.1).
 Cuts Emelyn's own reel recordings into one 9:16 video with on-screen text cards, an original background
 track (made here, so there is nothing to license) and a caption file.
-Outputs: assets/video/intro.mp4 (1080x1920), intro-720.mp4, intro-poster.jpg, intro.vtt"""
+Outputs: assets/video/intro2.mp4 (1080x1920), intro2-720.mp4, intro2-poster.jpg, intro2.vtt"""
 import os, sys, json, subprocess, math, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -187,7 +187,7 @@ def cta_card():
     center('Ready for a happier pup?', font(F_DISP, 70), 660, WHITE)
     # the button
     bf = font(F_DISP, 54)
-    lab1, lab2 = 'Request my pup\'s', 'first session'
+    lab1, lab2 = 'Book my pup\'s', 'first session'
     bw, bh = 860, 230
     bx, by = (W - bw) // 2, 800
     d.rounded_rectangle((bx, by + 12, bx + bw, by + bh + 12), 115, fill=(140, 30, 36))
@@ -198,8 +198,8 @@ def cta_card():
     d.polygon([(ax - 46, ay), (ax + 46, ay), (ax, ay + 52)], fill=GOLD)
     body = font(F_BODY, 42)
     center('Tap the button under this video.', body, 1190, WHITE)
-    center('Takes about a minute. Emelyn texts you', body, 1250, WHITE)
-    center('to pick a time.', body, 1310, WHITE)
+    center('Pick a day and time that works', body, 1250, WHITE)
+    center('for you. Only open times show.', body, 1310, WHITE)
     center('Woodland  ·  Davis  ·  Sacramento  ·  Yolo County', font(F_BODY, 38), 1440, GOLD)
     center('(530) 808-5782', font(F_DISP, 60), 1510, WHITE)
     center('Happy PawZ, Healthy Strides!', font(F_DISP, 48), 1660, GOLD)
@@ -420,7 +420,7 @@ for i, seg in enumerate(EDL):
     t += dur
 total = t
 print('total', round(total, 2))
-cues.append((total - 8.0, total, "Request my pup's first session. Tap the button under this video. Takes about a minute."))
+cues.append((total - 8.0, total, "Book my pup's first session. Tap the button under this video and pick a day and time."))
 cues.sort()
 
 with open(f'{OUT}/list.txt', 'w') as fl:
@@ -440,16 +440,16 @@ def two_pass(src, dst, vf, kbps, akbps):
     run(['ffmpeg', '-v', 'error', '-y', '-i', src, *common, '-pass', '1', '-an', '-f', 'mp4', '/dev/null'])
     run(['ffmpeg', '-v', 'error', '-y', '-i', src, *common, '-pass', '2', '-c:a', 'aac', '-b:a', f'{akbps}k', '-movflags', '+faststart', dst])
 
-two_pass(f'{OUT}/mixed.mov', P + '/assets/video/intro.mp4', 'null', 1500, 128)
-two_pass(f'{OUT}/mixed.mov', P + '/assets/video/intro-720.mp4', 'scale=720:1280:flags=lanczos', 560, 96)
+two_pass(f'{OUT}/mixed.mov', P + '/assets/video/intro2.mp4', 'null', 1500, 128)
+two_pass(f'{OUT}/mixed.mov', P + '/assets/video/intro2-720.mp4', 'scale=720:1280:flags=lanczos', 560, 96)
 # poster: Emelyn smiling at the start of the intro, with a play hint drawn on
 intro_start = sum(e[3] - e[2] + e[8].get('hold', 0) for e in EDL[:3])
-run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{intro_start + 2.6:.2f}', '-i', P + '/assets/video/intro.mp4', '-frames:v', '1', f'{OUT}/poster.png'])
-Image.open(f'{OUT}/poster.png').convert('RGB').resize((720, 1280), Image.LANCZOS).save(P + '/assets/video/intro-poster.jpg', quality=82, optimize=True, progressive=True)
-with open(P + '/assets/video/intro.vtt', 'w') as fv:
+run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{intro_start + 2.6:.2f}', '-i', P + '/assets/video/intro2.mp4', '-frames:v', '1', f'{OUT}/poster.png'])
+Image.open(f'{OUT}/poster.png').convert('RGB').resize((720, 1280), Image.LANCZOS).save(P + '/assets/video/intro2-poster.jpg', quality=82, optimize=True, progressive=True)
+with open(P + '/assets/video/intro2.vtt', 'w') as fv:
     fv.write('WEBVTT\n\n')
     for k, (a, b, tx) in enumerate(cues, 1):
         fv.write(f'{k}\n{vtt_time(a)} --> {vtt_time(b)}\n{tx}\n\n')
-for f in ('intro.mp4', 'intro-720.mp4', 'intro-poster.jpg', 'intro.vtt'):
+for f in ('intro2.mp4', 'intro2-720.mp4', 'intro2-poster.jpg', 'intro2.vtt'):
     print(f, os.path.getsize(P + '/assets/video/' + f) // 1024, 'KB')
 json.dump({'total': total, 'ducks': ducks}, open(f'{OUT}/meta.json', 'w'))

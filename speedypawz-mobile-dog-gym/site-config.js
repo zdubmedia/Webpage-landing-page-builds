@@ -31,6 +31,10 @@ window.SPZ_CONFIG = {
     { label: "Black Friday pack: Kickstart (2 sessions)", confirmed: true, until: "2026-11-30" },
     { label: "Black Friday pack: Foundation (4 sessions)", confirmed: true, until: "2026-11-30" },
     { label: "Black Friday pack: Ultimate PawZ (8 sessions)", confirmed: true, until: "2026-11-30" },
+    // Regular packs ($65 a session). They join the form the day after the sale ends.
+    { label: "Kickstart pack (2 sessions)", confirmed: true, after: "2026-11-30" },
+    { label: "Foundation pack (4 sessions)", confirmed: true, after: "2026-11-30" },
+    { label: "Ultimate PawZ pack (8 sessions)", confirmed: true, after: "2026-11-30" },
     { label: "Meet-and-greet", confirmed: false },
     { label: "Not sure yet, help me choose", confirmed: true }
   ],
@@ -84,19 +88,30 @@ window.SPZ_CONFIG = {
     meetAndGreet: null
   },
 
-  // Video slot. Set to "assets/video/intro.mp4" once the file is in place.
+  // Video slot (VSL under the hero). Use a new file name for every new cut, since /assets is cached for a year.
   vsl: {
-    src: "assets/video/intro-720.mp4",      // placeholder cut from Emelyn's reels; assets/video/intro.mp4 is the 1080 master
-    captions: "assets/video/intro.vtt",
-    poster: "assets/video/intro-poster.jpg"
+    src: "assets/video/intro2-720.mp4",     // placeholder cut from Emelyn's reels (v2: end card says Book); assets/video/intro2.mp4 is the 1080 master
+    captions: "assets/video/intro2.vtt",
+    poster: "assets/video/intro2-poster.jpg"
   },
 
   // Credentials for the "Why you can trust me" list, once Emelyn confirms them. Example: ["Pet first aid and CPR certified", "Fully insured"]
   credentials: null,
 
-  // Live booking calendar. Example: { type: "iframe", src: "https://...", height: 760, name: "Square Appointments" }
-  // When set, the "Request a session" tab shows the calendar first and the form as a fallback.
+  // Go High Level booking calendar. Copy the values out of GHL's embed code:
+  //   <iframe src="SRC" ... id="ID"></iframe><script src="SCRIPT"></script>
+  // Example: { src: "https://api.leadconnectorhq.com/widget/booking/XXXX", id: "XXXX_1700000000000", script: "https://link.msgsndr.com/js/form_embed.js", height: 900 }
+  // When set, the calendar replaces the request form at the bottom of the booking section. null = the request form stands in.
   calendarEmbed: null,
+
+  // Answers from Emelyn that unlock hidden lines. Each line stays off the live page until its key is true. [CONFIRM each]
+  confirmed: {
+    ownerCanWatch: null,      // "and you're welcome to watch" (Lap 2) and "with you watching" (Kickstart)
+    cleaningRoutine: null,    // "Cleaned between every pup" in the trust list
+    sizeAgeLimits: null,      // FAQ: "Is my dog too old, too small or not a runner?"
+    homeAndIntake: null,      // FAQ: "Do I need to be home, and what do you need from me?"
+    nervousDogPromise: null   // not built yet: "Not comfy yet after Kickstart? One more intro session is on us." Needs Zach's OK first
+  },
 
   // Older dogs photo for the "Who it's for" card. null shows the illustrated card.
   olderDogPhoto: null,

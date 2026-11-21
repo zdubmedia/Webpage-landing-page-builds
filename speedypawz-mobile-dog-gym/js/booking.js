@@ -29,15 +29,20 @@
     });
   });
 
-  /* ---------- Calendar embed (optional) ---------- */
+  /* ---------- Booking calendar (Go High Level). Set calendarEmbed in site-config.js; until then the request form stands in ---------- */
   var cal = CFG.calendarEmbed;
+  if (typeof cal === 'string') cal = { src: cal };
   if (cal && cal.src) {
     var slot = $('#calendarSlot');
     var f = document.createElement('iframe');
-    f.src = cal.src; f.title = 'Book a Speedy PawZ session' + (cal.name ? ' (' + cal.name + ')' : '');
-    f.height = cal.height || 760; f.loading = 'lazy';
-    slot.appendChild(f); slot.hidden = false;
-    var t = $('.calendar-fallback-title'); if (t) t.hidden = false;
+    f.src = cal.src; f.title = 'Book a Speedy PawZ session';
+    if (cal.id) f.id = cal.id;
+    f.setAttribute('scrolling', 'no');
+    f.style.height = (cal.height || 900) + 'px';
+    slot.appendChild(f);
+    if (cal.script) { var sc = document.createElement('script'); sc.src = cal.script; sc.async = true; document.body.appendChild(sc); }   // GHL's form_embed.js sizes the frame to fit
+    $('#bookCal').hidden = false;
+    $('#bookFallback').hidden = true;
   }
 
   /* ---------- Helpers ---------- */
