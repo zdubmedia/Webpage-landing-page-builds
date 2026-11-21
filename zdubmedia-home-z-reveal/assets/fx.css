@@ -55,38 +55,14 @@
 /* The 92% stat sits right above its section's label */
 .stat-wrap .big-stat { margin-bottom: 0; border-bottom: 0; }
 .fx-marquee {
-  position: relative;
   overflow: hidden;
   white-space: nowrap;
-  padding: 30px 0 46px;
+  padding: 28px 0 44px;
+  border-top: 1px solid var(--line);
   -webkit-user-select: none; user-select: none;
 }
-/* Rails: on the light sections, a dotted line above the label and a dashed one
-   below, both running the opposite way to the text. Each is 96px wider than the
-   page and slides 96px, one full repeat of its pattern, so the loop has no seam. */
-.fx-marquee::before,
-.fx-marquee::after {
-  content: "";
-  position: absolute;
-  left: -96px; right: 0;
-}
-.fx-marquee::before {
-  top: 10px; height: 4px;
-  background: radial-gradient(circle, var(--navy) 1.9px, transparent 2.4px) 0 0 / 16px 4px repeat-x;
-}
-.fx-marquee::after {
-  bottom: 20px; height: 3px;
-  background: repeating-linear-gradient(90deg,
-    var(--navy) 0 44px, transparent 44px 56px,
-    var(--mint) 56px 72px, transparent 72px 96px);
-}
-.fx-on .fx-marquee::before { animation: fx-rail 1.9s linear infinite; }
-.fx-on .fx-marquee::after  { animation: fx-rail 1.3s linear infinite; }
-@keyframes fx-rail { to { transform: translateX(96px); } }
-/* On navy the rails are off and a hairline divides the sections instead */
-.dark .fx-marquee::before, .dark .fx-marquee::after { display: none; }
-.dark .fx-marquee { border-top: 1px solid var(--navy-line); }
-.dark .fx-marquee.no-line { border-top: 0; }
+.dark .fx-marquee { border-top-color: var(--navy-line); }
+.fx-marquee.no-line { border-top: 0; }
 .fx-marquee-track { display: inline-flex; }
 .fx-marquee span {
   padding-right: .42em;
@@ -95,13 +71,15 @@
   font-size: calc(clamp(54px, 12.5vw, 168px) * var(--fx-scale, 1));
   letter-spacing: -.045em;
   text-transform: uppercase;
-  color: transparent;
+  /* On light sections: solid mint, mint outline, navy outline. The outlined
+     ones are filled white. */
+  color: var(--white);
   -webkit-text-stroke: 1.5px var(--navy);
 }
-.fx-marquee span:nth-child(3n + 1) { color: var(--navy); -webkit-text-stroke: 0; }
-.fx-marquee span:nth-child(3n + 2) { color: var(--mint); -webkit-text-stroke: 0; }
-/* On navy: white outline, solid mint, mint outline */
-.dark .fx-marquee span { -webkit-text-stroke-color: var(--white); }
+.fx-marquee span:nth-child(3n + 1) { color: var(--mint); -webkit-text-stroke: 0; }
+.fx-marquee span:nth-child(3n + 2) { -webkit-text-stroke: 2px var(--mint); }
+/* On navy: solid mint, mint outline, white outline, with nothing inside the outlines */
+.dark .fx-marquee span { color: transparent; -webkit-text-stroke-color: var(--white); }
 .dark .fx-marquee span:nth-child(3n + 1) { color: var(--mint); -webkit-text-stroke: 0; }
 .dark .fx-marquee span:nth-child(3n + 2) { color: transparent; -webkit-text-stroke: 1.5px var(--mint); }
 /* fx.js sets the real duration from the text's width, so every label moves at
@@ -186,5 +164,5 @@
 .fx-wordmark + .site-footer { padding-top: 20px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-marquee-track, .fx-marquee::before, .fx-marquee::after, .fx-on .hero .fx-w-in { animation: none; }
+  .fx-marquee-track, .fx-on .hero .fx-w-in { animation: none; }
 }
