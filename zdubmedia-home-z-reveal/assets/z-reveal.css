@@ -1,38 +1,48 @@
-/* Z reveal: the logo Z sits between sections, fills with the next section's
-   title card as you scroll, then opens to full screen.
-   Everything here is scoped to .z-on, which z-reveal.js adds only when the
-   effect is running. Without it, .z-card is a plain wrapper and the page
-   looks exactly as it did before. */
+/* Z reveal: the logo Z rises right behind the section above, fills on the
+   way up, then zooms out from its centre until the next section fills the
+   screen. What it opens onto is the real section, headline at the top and
+   content straight under it.
 
-.z-gate {
-  --z-vh: 100vh;
-  --z-travel: 90vh;
+   z-reveal.js builds this around every <section data-z-from="...">:
+
+     .z-scene            background = colour of the section above
+       .z-pin            sticky, holds the section still while the Z opens
+         svg.z-outline   the outline Z
+         .z-window       clipped to the Z, scaled up by the script
+           .z-fill       the rising fill
+             section     the real section, untouched
+             .z-pad      extends a short section to the foot of the screen
+             .z-tint     optional colour wash (data-z-tint)
+       .z-travel         how far you scroll while the Z opens
+
+   None of this exists unless the script runs, so without it (or with
+   reduced motion) the page is the plain stacked sections. */
+
+:root { --z-travel: 45vh; }
+
+.z-scene {
   position: relative;
-  height: calc(var(--z-vh) + var(--z-travel));
-  background: var(--z-from);
+  pointer-events: none;
+  /* Pulled up so the Z sits just under the section above. The strip that
+     overlaps that section stays see-through. */
+  margin-top: calc(-1 * var(--z-ov, 0px));
+  background: linear-gradient(to bottom, transparent var(--z-ov, 0px), var(--z-from) var(--z-ov, 0px));
 }
-@supports (height: 100lvh) {
-  .z-gate { --z-vh: 100lvh; }
-}
-@media (max-width: 759px) {
-  .z-gate { --z-travel: 75vh; }
-}
+.z-from-navy  { --z-from: var(--navy);  --z-stroke: var(--mint); }
+.z-from-white { --z-from: var(--white); --z-stroke: var(--navy); }
+.z-from-paper { --z-from: var(--paper); --z-stroke: var(--navy); }
 
-.z-stage {
+.z-pin {
   position: -webkit-sticky;
   position: sticky;
   top: 0;
-  height: var(--z-vh);
-  overflow: hidden;
-  background: var(--z-from);
 }
+.z-travel { height: var(--z-travel); }
 
-/* The outline Z */
 .z-outline {
   position: absolute;
   overflow: visible;
   color: var(--z-stroke);
-  pointer-events: none;
 }
 .z-outline polygon {
   fill: none;
@@ -41,69 +51,41 @@
   stroke-linejoin: miter;
 }
 
-/* The window: clipped to the Z, then morphed out to the full stage */
 .z-window {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  pointer-events: auto;
   will-change: clip-path;
 }
-.z-fill {
+.z-fill { position: relative; }
+.z-fill > section { will-change: transform; }
+
+.z-pad {
   position: absolute;
-  inset: 0;
-  background: var(--z-to);
-  color: var(--z-ink);
+  left: 0; right: 0; top: 100%;
+  height: 0;
+  pointer-events: none;
 }
+.z-pad-back { background: var(--z-from); }
 
-/* Where each gate comes from (the section above it) */
-.z-from-navy  { --z-from: var(--navy);  --z-stroke: var(--mint); }
-.z-from-white { --z-from: var(--white); --z-stroke: var(--navy); }
-.z-from-paper { --z-from: var(--paper); --z-stroke: var(--navy); }
-
-/* What the Z fills with (the title card of the section below it) */
-.z-to-navy  { --z-to: var(--navy);  --z-ink: var(--white); --z-kicker: var(--mint); }
-.z-to-white { --z-to: var(--white); --z-ink: var(--ink);   --z-kicker: var(--teal); }
-.z-to-paper { --z-to: var(--paper); --z-ink: var(--ink);   --z-kicker: var(--teal); }
-.z-to-mint  {
-  --z-to: linear-gradient(140deg, var(--mint-light) 0%, var(--mint) 48%, var(--teal) 100%);
-  --z-ink: var(--navy);
-  --z-kicker: var(--navy);
-}
-
-/* The title card inside the window */
-.z-on .z-card {
+.z-tint {
   position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 0 24px;
-  will-change: transform;
+  left: 0; right: 0; top: 0;
+  height: 100vh;
+  pointer-events: none;
 }
-.z-on .z-card .kicker { color: var(--z-kicker); margin-bottom: 18px; }
-.z-on .z-card h2 {
-  font-size: clamp(36px, 8.4vw, 72px);
-  line-height: 1.02;
-  letter-spacing: -.02em;
-  max-width: 15ch;
-  margin: 0;
-  color: inherit;
-}
-.z-on .z-card .lede {
-  color: inherit;
-  opacity: .82;
-  max-width: 34ch;
-  margin: 20px 0 0;
-}
-.z-on .z-card .big-stat {
-  border: 0;
-  margin: 0;
-  padding: 0;
-}
+.z-tint-mint { background: linear-gradient(140deg, var(--mint-light) 0%, var(--mint) 48%, var(--teal) 100%); }
+.z-tint-navy { background: var(--navy); }
 
-/* The section under a card has already had its title shown */
-.z-on .z-gate + section { padding-top: 48px; }
-@media (min-width: 760px) {
-  .z-on .z-gate + section { padding-top: 64px; }
+/* The section above a Z ends close to it, so the Z comes up sooner. */
+.z-on .z-before { padding-bottom: 28px; }
+
+/* Measures the full screen height, including under a phone's address bar. */
+.z-probe {
+  position: fixed; top: 0; left: 0; width: 0;
+  height: 100vh;
+  visibility: hidden; pointer-events: none;
+}
+@supports (height: 100lvh) {
+  .z-probe { height: 100lvh; }
+  .z-tint { height: 100lvh; }
 }

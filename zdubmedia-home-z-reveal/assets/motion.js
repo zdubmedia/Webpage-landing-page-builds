@@ -19,10 +19,7 @@
     'main > section:not(.hero) .cta', '.cal-box',
     '.next-steps li'
   ];
-  // Anything inside a live Z card is left alone here: z-reveal.js shows it and
-  // calls zdubMotion.play() when the Z fills.
-  function inCard(el) { return !!(el.closest && el.closest('[data-z-live]')); }
-  var els = Array.prototype.filter.call(document.querySelectorAll(selectors.join(',')), function (el) { return !inCard(el); });
+  var els = document.querySelectorAll(selectors.join(','));
 
   // Stagger siblings in the same group so cards land one after another.
   var groups = ['.steps', '.qa', '.fit', '.evidence-grid', '.plan', '.offer-card ul', '.next-steps'];
@@ -64,15 +61,22 @@
     });
   }, { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
 
-  els.forEach(function (el) { io.observe(el); });
-  counters.forEach(function (el) { if (!inCard(el)) io.observe(el); });
-  document.querySelectorAll('.meter').forEach(function (el) { if (!inCard(el)) io.observe(el); });
+  // Sections opened by the Z (z-reveal.js marks them data-z-live) are hidden
+  // behind it at first, so their animations wait until the Z starts to fill.
+  // z-reveal.js then calls zdubMotion.play(section).
+  var watch = [];
+  els.forEach(function (el) { watch.push(el); });
+  counters.forEach(function (el) { watch.push(el); });
+  document.querySelectorAll('.meter').forEach(function (el) { watch.push(el); });
 
-  // Called by z-reveal.js for the count-ups and bars inside a Z card.
+  function held(el) { return !!(el.closest && el.closest('[data-z-live]:not([data-z-played])')); }
+  watch.forEach(function (el) { if (!held(el)) io.observe(el); });
+
   window.zdubMotion = {
-    play: function (root) {
-      root.querySelectorAll('[data-count]').forEach(countUp);
-      root.querySelectorAll('.meter').forEach(function (el) { el.classList.add('in'); });
+    play: function (section) {
+      if (section.hasAttribute('data-z-played')) return;
+      section.setAttribute('data-z-played', '');
+      watch.forEach(function (el) { if (section.contains(el)) io.observe(el); });
     }
   };
 })();

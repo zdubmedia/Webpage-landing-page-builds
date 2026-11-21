@@ -44,18 +44,18 @@
     </section>
   </div><!-- /.top -->
 
+    <!-- Z REVEAL: any section with data-z-from is opened by the logo Z (assets/z-reveal.js).
+         data-z-from is the colour of the section above it: navy, white or paper. -->
+
     <!-- PROOF: the problem -->
-    <section class="on-light">
+    <section class="on-light" data-z-from="navy">
       <div class="wrap narrow">
-        <!-- Z card: what the Z fills with as you scroll out of the hero -->
-        <div class="z-card" data-z-from="navy" data-z-to="white">
         <div class="big-stat">
           <div class="num"><span data-count="92">92</span>%</div>
           <div class="meter" aria-hidden="true"><span style="--to:92%"></span></div>
           <p>of homeowners say photos and video of past work influence who they hire.</p>
           <p class="source">Source: Housecall Pro, 2025 survey of 1,040 US homeowners.</p>
           <!-- Source URL (kept off the page on purpose, no exits): https://www.housecallpro.com/resources/home-service-customer-service-report-trends-statistics/ -->
-        </div>
         </div>
 
         <p class="kicker">What your customers see</p>
@@ -91,12 +91,10 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="paper">
+    <section class="paper" data-z-from="white" data-z-tint="navy">
       <div class="wrap">
-        <div class="z-card" data-z-from="white" data-z-to="navy">
-          <p class="kicker">How it works</p>
-          <h2>How the 2-week trial works</h2>
-        </div>
+        <p class="kicker">How it works</p>
+        <h2>How the 2-week trial works</h2>
         <ol class="steps">
           <li>
             <div class="step-head"><span class="n">1</span><h3>Book a Discovery Session</h3></div>
@@ -116,12 +114,10 @@
     </section>
 
     <!-- OBJECTIONS -->
-    <section class="dark">
+    <section class="dark" data-z-from="paper">
       <div class="wrap">
-        <div class="z-card" data-z-from="paper" data-z-to="navy">
-          <p class="kicker">Before you book</p>
-          <h2>What owners ask me first</h2>
-        </div>
+        <p class="kicker">Before you book</p>
+        <h2>What owners ask me first</h2>
         <div class="qa">
           <article>
             <h3>"I've paid an agency before and got nothing."</h3>
@@ -152,12 +148,10 @@
     </section>
 
     <!-- WHO IT'S FOR -->
-    <section class="paper">
+    <section class="paper" data-z-from="navy">
       <div class="wrap">
-        <div class="z-card" data-z-from="navy" data-z-to="paper">
-          <p class="kicker">Is this you?</p>
-          <h2>Who this is for</h2>
-        </div>
+        <p class="kicker">Is this you?</p>
+        <h2>Who this is for</h2>
         <div class="fit">
           <div class="yes">
             <h3>A good fit if</h3>
@@ -181,12 +175,10 @@
     </section>
 
     <!-- OFFER -->
-    <section class="dark">
+    <section class="dark" data-z-from="paper">
       <div class="wrap narrow">
-        <div class="z-card" data-z-from="paper" data-z-to="navy">
-          <p class="kicker">The offer</p>
-          <h2>Two weeks of content and Meta ads, free</h2>
-        </div>
+        <p class="kicker">The offer</p>
+        <h2>Two weeks of content and Meta ads, free</h2>
         <div class="offer-card">
           <div class="plan">
             <div class="plan-col">
@@ -214,13 +206,11 @@
     </section>
 
     <!-- BOOKING -->
-    <section id="book" class="booking dark" style="border-top:1px solid var(--navy-line)">
+    <section id="book" class="booking dark" data-z-from="navy" data-z-tint="mint" style="border-top:1px solid var(--navy-line)">
       <div class="wrap narrow">
-        <div class="z-card" data-z-from="navy" data-z-to="mint">
-          <p class="kicker">Book your call</p>
-          <h2>Book your Discovery Session</h2>
-          <p class="lede">Pick a time that works for you. It's 30 minutes with Zach Wallin, who runs Z Dub Media, and it's free.</p>
-        </div>
+        <p class="kicker">Book your call</p>
+        <h2>Book your Discovery Session</h2>
+        <p class="lede">Pick a time that works for you. It's 30 minutes with Zach Wallin, who runs Z Dub Media, and it's free.</p>
         <div class="cal-box">
           <!-- GO HIGH LEVEL CALENDAR: "Discovery Session" booking widget. form_embed.js (bottom of this page) sizes the frame and handles GHL's redirect to /thank-you. -->
           <iframe src="https://api.leadconnectorhq.com/widget/booking/r8JXJMAcIpwotUh4digA" title="Book a Discovery Session" allow="payment" style="width:100%;border:none;overflow:hidden;" scrolling="no" id="r8JXJMAcIpwotUh4digA_1794526460683"></iframe>
