@@ -25,9 +25,10 @@ window.PMT_CONFIG = {
   // Woodland Intermediate dates. Past dates hide automatically (America/Los_Angeles).
   // status: "open" | "few" (shows "Few seats left") | "full" (shows "Full")
   // Use "few" only when the office confirms seats are actually low.
+  // Seats are pooled: 12 per class, shared by both options, so status reflects the 12.
   dates: [
-    { date: "2026-11-21", label: "Saturday, Nov 21, 2026", status: "open" }
-    // [CONFIRM] next Woodland Intermediate date(s) after Nov 21
+    { date: "2026-12-13", label: "Sunday, Dec 13, 2026", status: "open" },
+    { date: "2027-01-30", label: "Saturday, Jan 30, 2027", status: "open" }
   ],
 
   stickyMobileCta: false,

@@ -20,15 +20,15 @@ Plain HTML, CSS and one small JavaScript file. No build step.
 
 ```js
 dates: [
-  { date: "2026-11-21", label: "Saturday, Nov 21, 2026", status: "open" },
-  { date: "2026-12-12", label: "Saturday, Dec 12, 2026", status: "open" }
+  { date: "2026-12-13", label: "Sunday, Dec 13, 2026", status: "open" },
+  { date: "2027-01-30", label: "Saturday, Jan 30, 2027", status: "open" }
 ],
 ```
 
 - `date` is year-month-day. `label` is what visitors read.
-- `status`: `"open"`, `"few"` (shows "Few seats left") or `"full"` (shows "Full"). Use `"few"` only when the office confirms seats are low.
+- `status`: `"open"`, `"few"` (shows "Few seats left") or `"full"` (shows "Full"). Use `"few"` only when the office confirms seats are low. Seats are pooled: each class has 12, shared by both options, so judge "few" and "full" on the 12, not on one option's count in MSI5.
 - Past dates hide on their own, using California time. A class still shows on the day it runs.
-- The gold pill in the hero and the line in the final section show the next date. If that date is marked `"full"` and a later one is open, they show the later one.
+- The gold pill in the hero and the line in the final section show the next date. The weekday in "Spend one Saturday", "ONE SATURDAY." and "This is what your Saturday looks like" follows the next class too (a Sunday class reads "Sunday"), and reads "day" when no dates are listed. If that date is marked `"full"` and a later one is open, they show the later one.
 - With no upcoming dates, the list reads "New Woodland dates are coming soon. Call (925) 373-4802 and we'll tell you the next one." and the hero pill hides.
 
 **Change a checkout link.** Edit `links.licensing` (NOT LICENSED YET, 1DPC) or `links.licensed` (ALREADY LICENSED, IRC). All three copies of each button update.

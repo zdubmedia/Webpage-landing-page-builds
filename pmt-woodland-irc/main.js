@@ -243,6 +243,10 @@
     var dp = next ? dateParts(next.date) : null;
     var pillEl = qs('[data-date-pill]');
     var longWrap = qs('[data-date-long-wrap]');
+    /* "Spend one Saturday", "ONE SATURDAY." etc. follow the next class's weekday ("day" when none is set) */
+    var wd = dp ? dp.wdLong : 'day';
+    qsa('[data-weekday]').forEach(function (el) { el.textContent = wd; });
+    qsa('[data-weekday-upper]').forEach(function (el) { el.textContent = wd.toUpperCase(); });
     if (dp) {
       var s = qs('[data-date-short]');
       if (s) s.textContent = (dp.wdShort + ', ' + dp.mon + ' ' + dp.day).toUpperCase();
