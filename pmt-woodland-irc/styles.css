@@ -256,7 +256,7 @@ summary::-webkit-details-marker{display:none}
 .which-grid{display:grid;gap:18px}
 .which-photo{margin:0;aspect-ratio:16/11;border-radius:16px;box-shadow:var(--shadow);background:var(--navy);transition:transform .6s var(--ease)}
 .which-photo picture{width:100%;height:100%}
-.which-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 44%}
+.which-photo img{width:100%;height:100%;object-fit:cover;object-position:45% 50%}
 .which-card{padding:26px 20px 22px;transition:transform .45s var(--ease),box-shadow .45s ease}
 .which-card::before,.which-card::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:16px 16px 0 0}
 .which-card::before{background:var(--navy)}
@@ -584,7 +584,7 @@ details[open]:not(.is-closing) .pm::after{transform:rotate(0deg)}
 
   .which-grid{grid-template-columns:300px 1fr 1fr;gap:22px;align-items:stretch}
   .which-photo{aspect-ratio:auto;min-height:440px}
-  .which-photo img{object-position:26% 50%}
+  .which-photo img{object-position:42% 50%}
   .which-card{padding:32px 26px 26px}
   .which-h{font-size:36px}
 
