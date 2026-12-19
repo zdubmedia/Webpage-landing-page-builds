@@ -115,9 +115,11 @@ Items marked `VERIFY` in `index.html` comments are things the page states that P
 6. **Expiration.** The page says certificates don't expire. California law generally bars expiration dates on gift certificates; PMT should confirm.
 7. **Locations:** the full list, and whether every certificate works at every location.
 8. **Advanced course bike:** own bike only, or can they rent?
-9. **Holiday timing:** office hours around Dec 24–25 and the last day to order for a certificate before Christmas. The page promises no Christmas delivery date, only "usually within 24 hours".
+9. **Holiday timing:** office hours around Dec 24 and 25 (regular hours are Monday to Friday, 9 AM to 5 PM) and the last day to order for a certificate before Christmas. The page promises no Christmas delivery date, only "usually within 24 hours".
 10. **Reviews.** The four quotes are from experienced riders. Reviews from new riders, or from someone who received a PMT gift, would fit this page better.
 11. **1,250+ Google reviews / 4.9 stars:** confirm the numbers at launch.
 12. Meta pixel ID and GA4 ID (or launch without them), plus the cookie notice above.
 
-Taken from PMT's course page (no longer open): the under-21 requirement, the under-18 photo ID and parent waiver rule, the bicycle requirement, course length, training bike sizes, helmet sizes, the gear list, the own-motorcycle rules, the insurance discount wording and the Elite Rider and Peak Performance packages.
+Taken from PMT's Basic course and eRider pages (no longer open): the under-21 requirement, the under-18 photo ID and parent waiver rule, the bicycle requirement, course length (online class plus 10 hours of riding over two days), how the online class works and what it needs, the rule that it must be finished before the first riding session, graduation requirements, what happens if a rider doesn't pass, the DL389 arriving by mail within 10 business days, the M1 license steps, English-only classes and translators, rain or shine, office hours, training bike sizes, helmet sizes, the gear list, the own-motorcycle rules, the insurance discount wording and the Elite Rider and Peak Performance packages.
+
+The FAQ has three groups: the gift, the Basic course, and parents of riders under 21. On the parents version (`?for=parent`) the parents group shows first.
