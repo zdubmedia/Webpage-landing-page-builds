@@ -36,7 +36,7 @@ links: {
 }
 ```
 
-To get a link: on pacificmotorcycletraining.com's gift certificate page, long-press (phone) or right-click (computer) the "Buy Certificate" button for that course and copy the link. While a link is empty, its buttons call the office at (925) 373-4802 instead, so the page never dead-ends. Open the page with `?debug=1` to see a red note listing any links still missing.
+To get a link: on pacificmotorcycletraining.com's gift certificate page, long-press (phone) or right-click (computer) the "Buy Certificate" button for that course and copy the link. The package names on this page follow PMT's course page (Rider Essentials, Throttle Up, Ride to Mastery, Control and Confidence, Elite Rider, Peak Performance). PMT's gift certificate page uses some older names: "Basic + Intermediate" is Rider Essentials, "Intermediate + Advanced" is Control and Confidence, "Triple Pack" is Throttle Up. Elite Rider and Peak Performance need their own checkout links from PMT. While a link is empty, its buttons call the office at (925) 373-4802 instead, so the page never dead-ends. Open the page with `?debug=1` to see a red note listing any links still missing.
 
 **Turn on tracking.** Paste the IDs:
 
@@ -83,7 +83,7 @@ Open the page with `?debug=1` on the end (for example `/?utm_source=test&debug=1
 | FAQ opened | none | `faq_open` |
 | Scroll 50% / 90% | none | `scroll_depth` |
 
-Buy clicks carry `product` (`basic`, `intermediate`, `advanced`, `basic_intermediate`, `intermediate_advanced`, `triple`, `mastery`), `content_name`, `value` (the certificate price), `currency` USD and `position` (`hero`, `card`, `parents`, `bottom`, `sticky`). Every event carries `variant` (`gift` or `parent`) plus the saved `utm_*` values and `fbclid`.
+Buy clicks carry `product` (`basic`, `intermediate`, `advanced`, `rider_essentials`, `throttle_up`, `ride_to_mastery`, `control_confidence`, `elite_rider`, `peak_performance`), `content_name`, `value` (the certificate price), `currency` USD and `position` (`hero`, `card`, `parents`, `bottom`, `sticky`). Every event carries `variant` (`gift` or `parent`) plus the saved `utm_*` values and `fbclid`.
 
 ## Meta setup
 
@@ -107,16 +107,17 @@ Netlify, static site: no build command, publish directory is this folder. Sugges
 
 Items marked `VERIFY` in `index.html` comments are things the page states that PMT should confirm.
 
-1. **The 7 SwipeSimple checkout links** (see above).
-2. **Elite Rider vs. Ride to Mastery.** On PMT's site the card says "Elite Rider (Intermediate through Advanced, Level 2)", but its button opens "Ride to Mastery (From Basic through Advanced, Level 2)" at $1,575. This page follows the checkout. Which is right?
-3. **Advanced Level 2 price**, to show a "Save $" badge on Ride to Mastery (it shows "4 courses" for now).
-4. **How a recipient redeems the certificate.** The page says they call the office to book the course, date and location.
-5. **Expiration.** The page says certificates don't expire. California law generally bars expiration dates on gift certificates; PMT should confirm.
-6. **Locations:** the full list, and whether every certificate works at every location.
-7. **Advanced course bike:** own bike only, or can they rent?
-8. **Basic course gear list** (eye protection, gloves, long sleeves, long pants, over-the-ankle boots).
+1. **Basic course price for riders under 21.** PMT's course page lists the Basic course at $425 for 21 and over and $395 under 21. The gift certificate checkout is $425. The parents ad sends people to a $425 certificate, so PMT should say how this works (a $395 certificate, a credit at booking, or $425 for everyone). If a $395 checkout exists, the parent version should use it.
+2. **The 9 SwipeSimple checkout links** (see above), including links for Elite Rider ($1,190) and Peak Performance ($810), which aren't on PMT's gift certificate page. On that page the Elite Rider card opens the Ride to Mastery checkout ($1,575).
+3. **Throttle Up or Triple Pack.** PMT's course page says Throttle Up, its gift certificate page says Triple Pack. This page uses Throttle Up. Use whatever name the checkout shows.
+4. **Advanced Level 1 and Level 2.** The $450 Advanced certificate is shown as Level 1, because that's the only way the package prices add up. The Advanced Level 2 price would let Ride to Mastery, Elite Rider and Peak Performance show a "Save $" badge (they show the number of courses for now).
+5. **How a recipient redeems the certificate.** The page says they call the office to book the course, date and location.
+6. **Expiration.** The page says certificates don't expire. California law generally bars expiration dates on gift certificates; PMT should confirm.
+7. **Locations:** the full list, and whether every certificate works at every location.
+8. **Advanced course bike:** own bike only, or can they rent?
 9. **Holiday timing:** office hours around Dec 24–25 and the last day to order for a certificate before Christmas. The page promises no Christmas delivery date, only "usually within 24 hours".
-10. **Under 21 / under 18 wording.** The page says riders under 21 must complete a CMSP course to get a license, and that under-18 buyers should call first. Check against the current California DMV rules.
-11. **Reviews.** The four quotes are from experienced riders. Reviews from new riders, or from someone who received a PMT gift, would fit this page better.
-12. **1,250+ Google reviews / 4.9 stars:** confirm the numbers at launch.
-13. Meta pixel ID and GA4 ID (or launch without them), plus the cookie notice above.
+10. **Reviews.** The four quotes are from experienced riders. Reviews from new riders, or from someone who received a PMT gift, would fit this page better.
+11. **1,250+ Google reviews / 4.9 stars:** confirm the numbers at launch.
+12. Meta pixel ID and GA4 ID (or launch without them), plus the cookie notice above.
+
+Taken from PMT's course page (no longer open): the under-21 requirement, the under-18 photo ID and parent waiver rule, the bicycle requirement, course length, training bike sizes, helmet sizes, the gear list, the own-motorcycle rules, the insurance discount wording and the Elite Rider and Peak Performance packages.
