@@ -23,9 +23,9 @@
       imagesrcset="assets/hero-ktm-lowspeed-turn-480.webp 480w, assets/hero-ktm-lowspeed-turn-828.webp 828w, assets/hero-ktm-lowspeed-turn-1080.webp 1080w, assets/hero-ktm-lowspeed-turn-1320.webp 1320w"
       imagesizes="(min-width: 900px) 54vw, 100vw">
 <link rel="stylesheet" href="styles.css">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap"></noscript>
 <!-- config.js loads first (it is tiny) so the holiday bar and the parent version can be set before the page paints -->
 <script src="config.js"></script>
 <script>
@@ -59,11 +59,21 @@
 
 <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
 
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <img class="logo" src="assets/pmt-logo-navy.jpg" width="574" height="295" alt="Pacific Motorcycle Training">
+    <a class="header-phone" href="tel:+19253734802" data-track="phone" data-position="header" data-phone>
+      <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+      <span data-phone-text>(925) 373-4802</span>
+    </a>
+  </div>
+</header>
 <!-- HOLIDAY BAR: hides on its own after config.holidayBarUntil. Wording lives here. -->
 <div class="holiday" data-holiday>
   <div class="wrap holiday-in">
     <svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>
-    <p><strong>Giving it for Christmas?</strong> Nothing to ship. We email the certificate as a PDF, usually within 24 hours.</p>
+    <p><strong>Giving it for Christmas?</strong> <span class="hide-sm">Nothing to ship. </span>We email the certificate as a PDF, usually within 24 hours.</p>
   </div>
 </div>
 <script>
@@ -81,16 +91,6 @@
     if (!until || today > until) el.hidden = true;
   })();
 </script>
-
-<header class="site-header">
-  <div class="wrap header-in">
-    <img class="logo" src="assets/pmt-logo-navy.jpg" width="574" height="295" alt="Pacific Motorcycle Training">
-    <a class="header-phone" href="tel:+19253734802" data-track="phone" data-position="header" data-phone>
-      <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
-      <span data-phone-text>(925) 373-4802</span>
-    </a>
-  </div>
-</header>
 
 <main>
 
@@ -116,9 +116,9 @@
       <!-- Gift version (default) -->
       <p class="eyebrow" data-v="gift">
         <svg class="dashes" viewBox="0 0 44 14" aria-hidden="true"><path d="M8 1h34l-2.4 4.4H5.6zM2.4 8.6h26l-2.4 4.4H0z"/></svg>
-        <span>PMT GIFT CERTIFICATES</span>
+        <span>PMT Gift Certificates</span>
       </p>
-      <h1 class="hero-h" data-v="gift"><span class="ln"><span class="w"><span>THE</span></span> <span class="w"><span>GIFT</span></span> <span class="w"><span>THAT</span></span></span> <span class="ln"><span class="w"><span>GETS</span></span> <span class="w"><span>THEM</span></span> <span class="w"><span>RIDING</span></span></span></h1>
+      <h1 class="hero-h" data-v="gift"><span class="ln"><span class="w"><span>The</span></span> <span class="w"><span>gift</span></span> <span class="w"><span>that</span></span></span> <span class="ln"><span class="w"><span>gets</span></span> <span class="w"><span>them</span></span> <span class="w"><span>riding</span></span></span></h1>
       <p class="subhead" data-v="gift">Give someone a motorcycle course from Pacific Motorcycle Training. Never ridden? Already licensed? There's a certificate for every level, and we email it to you as a PDF, ready to print or forward.</p>
       <ul class="facts" aria-label="Quick facts" data-v="gift">
         <li><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>First ride to advanced</li>
@@ -130,7 +130,7 @@
         <div class="cta">
           <div class="btn-box">
             <a class="btn btn-jump" href="#gifts" data-jump="hero">
-              <span class="btn-label"><span class="btn-o">SEE THE GIFT CERTIFICATES</span></span>
+              <span class="btn-label"><span class="btn-o">See the Gift Certificates</span></span>
               <svg class="ico btn-arrow" aria-hidden="true"><use href="#i-down"/></svg>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
@@ -143,9 +143,9 @@
       <!-- Parent version (?for=parent) -->
       <p class="eyebrow" data-v="parent">
         <svg class="dashes" viewBox="0 0 44 14" aria-hidden="true"><path d="M8 1h34l-2.4 4.4H5.6zM2.4 8.6h26l-2.4 4.4H0z"/></svg>
-        <span>FOR PARENTS OF RIDERS UNDER 21</span>
+        <span>For Parents of Riders Under 21</span>
       </p>
-      <h1 class="hero-h" data-v="parent"><span class="ln"><span class="w"><span>THEY</span></span> <span class="w"><span>WANT</span></span> <span class="w"><span>TO</span></span> <span class="w"><span>RIDE.</span></span></span> <span class="ln"><span class="w"><span>START</span></span> <span class="w"><span>THEM</span></span> <span class="w"><span>RIGHT.</span></span></span></h1>
+      <h1 class="hero-h" data-v="parent"><span class="ln"><span class="w"><span>They</span></span> <span class="w"><span>want</span></span> <span class="w"><span>to</span></span> <span class="w"><span>ride.</span></span></span> <span class="ln"><span class="w"><span>Start</span></span> <span class="w"><span>them</span></span> <span class="w"><span>right.</span></span></span></h1>
       <p class="subhead" data-v="parent">In California, riders under 21 have to complete a California Motorcyclist Safety Program course before they can get a motorcycle license. Our Basic course is that course. No experience needed, and we provide the motorcycle and helmet.</p>
       <ul class="facts" aria-label="Quick facts" data-v="parent">
         <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Zero experience needed</li>
@@ -158,7 +158,7 @@
         <div class="cta">
           <div class="btn-box">
             <a class="btn" href="tel:+19253734802" data-product="basic" data-price="425" data-position="hero">
-              <span class="btn-label"><span class="btn-k"><svg class="btn-bike" aria-hidden="true"><use href="#i-bike"/></svg>GIFT CERTIFICATE</span><span class="btn-sep"> · </span><span class="btn-o">GIVE THE BASIC COURSE · $425</span></span>
+              <span class="btn-label"><span class="btn-k"><svg class="btn-bike" aria-hidden="true"><use href="#i-bike"/></svg>Gift Certificate</span><span class="btn-sep"> · </span><span class="btn-o">Give the Basic Course · $425</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -169,7 +169,7 @@
 
       <p class="trust">
         <span class="stars stars-sm" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-        <span>4.9 stars · 1,300+ Google reviews · 2024 Site of the Year</span>
+        <span>4.9 stars · 1,300+ Google reviews · <span class="nw">2024 Site of the Year</span></span>
       </p>
     </div>
   </div>
@@ -221,7 +221,7 @@
 <!-- HOW THE GIFT WORKS -->
 <section class="sec sec-soft sec-how" id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <h2 class="h" id="how-h">HOW THE GIFT WORKS</h2>
+    <h2 class="h" id="how-h">How the Gift Works</h2>
     <p class="lead" data-rv>Three steps. Nothing to ship, nothing to wrap unless you want to.</p>
     <ol class="how" data-rv-group>
       <li class="how-step" data-rv>
@@ -250,7 +250,7 @@
 <!-- WHO ARE YOU BUYING FOR? -->
 <section class="sec sec-pick" id="pick" aria-labelledby="pick-h">
   <div class="wrap">
-    <h2 class="h" id="pick-h">WHO ARE YOU BUYING FOR?</h2>
+    <h2 class="h" id="pick-h">Who Are You Buying For?</h2>
     <p class="lead" data-rv>Pick the one that sounds like them. We'll point you to the right certificate.</p>
     <div class="pick-grid" data-rv-group>
       <a class="pick" href="#gift-basic" data-pick="basic" data-rv>
@@ -279,10 +279,10 @@
 <!-- THE GIFT CERTIFICATES -->
 <section class="sec sec-soft sec-gifts" id="gifts" aria-labelledby="gifts-h">
   <div class="wrap">
-    <h2 class="h" id="gifts-h">PICK THEIR GIFT CERTIFICATE</h2>
+    <h2 class="h" id="gifts-h">Pick Their Gift Certificate</h2>
     <p class="lead" data-rv>Each certificate covers the course fee for one rider.</p>
 
-    <h3 class="gifts-sub" data-rv>Single courses</h3>
+    <h3 class="gifts-sub" data-rv>Individual Courses</h3>
     <div class="gift-grid" data-rv-group>
 
       <article class="gift" id="gift-basic" data-card="basic" data-rv>
@@ -311,7 +311,7 @@
           <p class="gift-price"><span class="gift-cur">$</span>425</p>
           <div class="btn-box">
             <a class="btn btn-buy" href="tel:+19253734802" data-product="basic" data-price="425" data-position="card">
-              <span class="btn-label"><span class="btn-o">BUY CERTIFICATE</span></span>
+              <span class="btn-label"><span class="btn-o">Buy Certificate</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -340,7 +340,7 @@
           <p class="gift-price"><span class="gift-cur">$</span>425</p>
           <div class="btn-box">
             <a class="btn btn-buy" href="tel:+19253734802" data-product="intermediate" data-price="425" data-position="card">
-              <span class="btn-label"><span class="btn-o">BUY CERTIFICATE</span></span>
+              <span class="btn-label"><span class="btn-o">Buy Certificate</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -370,7 +370,7 @@
           <p class="gift-price"><span class="gift-cur">$</span>450</p>
           <div class="btn-box">
             <a class="btn btn-buy" href="tel:+19253734802" data-product="advanced" data-price="450" data-position="card">
-              <span class="btn-label"><span class="btn-o">BUY CERTIFICATE</span></span>
+              <span class="btn-label"><span class="btn-o">Buy Certificate</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -378,8 +378,17 @@
       </article>
     </div>
 
-    <h3 class="gifts-sub" id="packages" data-rv>Packages for new riders</h3>
-    <p class="gifts-note" data-rv>Start with the Basic course and keep going. Our course combos cost less than buying each course on its own.</p>
+  </div>
+</section>
+
+<!-- COURSE COMBOS (PMT's own heading: "Get our Course Combos and save!") -->
+<section class="sec sec-navy sec-combos" id="packages" aria-labelledby="combos-h">
+  <div class="wrap">
+    <h2 class="h h-sun" id="combos-h">Get Our Course Combos and Save!</h2>
+    <p class="lead" data-rv>One gift certificate, two to four courses. Our course combos cost less than buying each course on its own.</p>
+
+    <h3 class="gifts-sub" id="packages-new" data-rv>For New Riders</h3>
+    <p class="gifts-note" data-rv>Start with the Basic course and keep going.</p>
     <div class="gift-grid" data-rv-group>
 
       <article class="gift gift-pkg" id="gift-rider-essentials" data-card="rider_essentials" data-rv>
@@ -399,7 +408,7 @@
           <p class="gift-price"><span class="gift-cur">$</span>765 <s class="gift-was"><span class="sr-only">Separately </span>$850</s></p>
           <div class="btn-box">
             <a class="btn btn-buy" href="tel:+19253734802" data-product="rider_essentials" data-price="765" data-position="card">
-              <span class="btn-label"><span class="btn-o">BUY CERTIFICATE</span></span>
+              <span class="btn-label"><span class="btn-o">Buy Certificate</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -424,7 +433,7 @@
           <p class="gift-price"><span class="gift-cur">$</span>1,170 <s class="gift-was"><span class="sr-only">Separately </span>$1,300</s></p>
           <div class="btn-box">
             <a class="btn btn-buy" href="tel:+19253734802" data-product="throttle_up" data-price="1170" data-position="card">
-              <span class="btn-label"><span class="btn-o">BUY CERTIFICATE</span></span>
+              <span class="btn-label"><span class="btn-o">Buy Certificate</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -448,7 +457,7 @@
           <p class="gift-price"><span class="gift-cur">$</span>1,575</p>
           <div class="btn-box">
             <a class="btn btn-buy" href="tel:+19253734802" data-product="ride_to_mastery" data-price="1575" data-position="card">
-              <span class="btn-label"><span class="btn-o">BUY CERTIFICATE</span></span>
+              <span class="btn-label"><span class="btn-o">Buy Certificate</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -456,7 +465,7 @@
       </article>
     </div>
 
-    <h3 class="gifts-sub" id="packages-licensed" data-rv>Packages for licensed riders</h3>
+    <h3 class="gifts-sub" id="packages-licensed" data-rv>For Licensed Riders</h3>
     <p class="gifts-note" data-rv>Already riding? Skip the Basic course and take their skills further.</p>
     <div class="gift-grid" data-rv-group>
 
@@ -477,7 +486,7 @@
           <p class="gift-price"><span class="gift-cur">$</span>805 <s class="gift-was"><span class="sr-only">Separately </span>$875</s></p>
           <div class="btn-box">
             <a class="btn btn-buy" href="tel:+19253734802" data-product="control_confidence" data-price="805" data-position="card">
-              <span class="btn-label"><span class="btn-o">BUY CERTIFICATE</span></span>
+              <span class="btn-label"><span class="btn-o">Buy Certificate</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -501,7 +510,7 @@
           <p class="gift-price"><span class="gift-cur">$</span>1,190</p>
           <div class="btn-box">
             <a class="btn btn-buy" href="tel:+19253734802" data-product="elite_rider" data-price="1190" data-position="card">
-              <span class="btn-label"><span class="btn-o">BUY CERTIFICATE</span></span>
+              <span class="btn-label"><span class="btn-o">Buy Certificate</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -525,7 +534,7 @@
           <p class="gift-price"><span class="gift-cur">$</span>810</p>
           <div class="btn-box">
             <a class="btn btn-buy" href="tel:+19253734802" data-product="peak_performance" data-price="810" data-position="card">
-              <span class="btn-label"><span class="btn-o">BUY CERTIFICATE</span></span>
+              <span class="btn-label"><span class="btn-o">Buy Certificate</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -538,11 +547,11 @@
 </section>
 
 <!-- FOR PARENTS -->
-<section class="sec sec-navy sec-parents" id="parents" aria-labelledby="parents-h">
+<section class="sec sec-gray sec-parents" id="parents" aria-labelledby="parents-h">
   <div class="wrap parents-grid">
     <div class="parents-copy">
-      <p class="pill" data-rv>FOR PARENTS OF RIDERS UNDER 21</p>
-      <h2 class="h h-light" id="parents-h">UNDER 21? THIS COURSE IS REQUIRED.</h2>
+      <p class="pill" data-rv>For parents of riders under 21</p>
+      <h2 class="h h-light" id="parents-h">Under 21? This Course Is Required.</h2>
       <p data-rv>In California, riders under 21 have to complete a California Motorcyclist Safety Program (CMSP) course before they can get a motorcycle license. We're part of the CMSP and certified to teach its Motorcyclist Training Course. That's our Basic course.</p>
       <p data-rv>If they've made up their mind to ride, the real question is who teaches them. A friend in an empty lot, or certified instructors on a training range with a bike and helmet we provide?</p>
 
@@ -559,7 +568,7 @@
         <div class="cta">
           <div class="btn-box">
             <a class="btn" href="tel:+19253734802" data-product="basic" data-price="425" data-position="parents">
-              <span class="btn-label"><span class="btn-k"><svg class="btn-bike" aria-hidden="true"><use href="#i-bike"/></svg>GIFT CERTIFICATE</span><span class="btn-sep"> · </span><span class="btn-o">GIVE THE BASIC COURSE · $425</span></span>
+              <span class="btn-label"><span class="btn-k"><svg class="btn-bike" aria-hidden="true"><use href="#i-bike"/></svg>Gift Certificate</span><span class="btn-sep"> · </span><span class="btn-o">Give the Basic Course · $425</span></span>
             </a>
             <span class="btn-glow" aria-hidden="true"></span>
           </div>
@@ -590,7 +599,7 @@
       </picture>
     </figure>
     <div class="riders-copy">
-      <h2 class="h" id="riders-h">ALREADY RIDES? GIVE THEM THE SKILLS FOR THE BAD DAY.</h2>
+      <h2 class="h" id="riders-h">Already Rides? Give Them the Skills for the Bad Day.</h2>
       <p class="lead" data-rv>Knowing how to ride isn't the same as knowing what to do when a car pulls out. Our Intermediate and Advanced clinics train the moments that matter:</p>
       <ul class="skills-list" data-rv-group>
         <li data-rv><span class="sk-n" aria-hidden="true">01</span><span><strong>Stopping short.</strong> Max-effort braking, rep after rep, with an instructor watching.</span></li>
@@ -605,9 +614,19 @@
 </section>
 
 <!-- WHAT RIDERS SAY -->
-<section class="sec sec-soft sec-reviews" id="reviews" aria-labelledby="rev-h">
-  <div class="wrap">
-    <h2 class="h" id="rev-h">WHAT RIDERS SAY AFTERWARD</h2>
+<section class="sec sec-gray sec-reviews" id="reviews" aria-labelledby="rev-h">
+  <div class="rate-bg" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="assets/instructor-feedback-720.webp 720w, assets/instructor-feedback-1080.webp 1080w" sizes="100vw">
+      <img src="assets/instructor-feedback.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="">
+    </picture>
+  </div>
+  <div class="wrap rate" data-anim="stars">
+    <p class="rate-big" aria-hidden="true">4.9</p>
+    <span class="stars stars-xl" aria-hidden="true"><svg style="--i:0"><use class="star-o" href="#i-star"/><use class="star-f" href="#i-star"/></svg><svg style="--i:1"><use class="star-o" href="#i-star"/><use class="star-f" href="#i-star"/></svg><svg style="--i:2"><use class="star-o" href="#i-star"/><use class="star-f" href="#i-star"/></svg><svg style="--i:3"><use class="star-o" href="#i-star"/><use class="star-f" href="#i-star"/></svg><svg style="--i:4"><use class="star-o" href="#i-star"/><use class="star-f" href="#i-star"/></svg></span>
+    <!-- Google: 4.9 stars and 1,306 reviews on PMT's homepage, Dec 19, 2026 -->
+    <h2 class="rate-h" id="rev-h"><strong>1,300+ Google reviews</strong> and an overall <strong class="nw">4.9-star rating</strong> across our 7 locations.</h2>
+    <p class="rate-sub">Here's what riders say afterward.</p>
   </div>
   <div class="reviews" data-reviews>
     <ul class="rev-track">
@@ -645,19 +664,19 @@
 </section>
 
 <!-- WHERE -->
-<section class="sec sec-where" id="where" aria-labelledby="where-h">
+<section class="sec sec-navy sec-where" id="where" aria-labelledby="where-h">
   <div class="wrap wrap-narrow">
-    <h2 class="h" id="where-h">THEY PICK THE PLACE AND THE DATE</h2>
+    <h2 class="h h-light" id="where-h">They Pick the Place and the Date</h2>
     <!-- VERIFY with PMT: whether every certificate (Intermediate and Advanced too) can be used at every location -->
     <p class="lead" data-rv>We train riders at 7 locations across the Bay Area and Northern California. Your gift goes with them to the location and date they choose when they book.</p>
     <ul class="places" data-rv-group>
-      <li data-rv><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Woodland</li>
-      <li data-rv><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>South San Francisco</li>
-      <li data-rv><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>San Bruno</li>
-      <li data-rv><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Livermore</li>
-      <li data-rv><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Salinas</li>
-      <li data-rv><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cloverdale</li>
-      <li data-rv><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Eureka</li>
+      <li data-rv>Woodland</li>
+      <li data-rv>South San Francisco</li>
+      <li data-rv>San Bruno</li>
+      <li data-rv>Livermore</li>
+      <li data-rv>Salinas</li>
+      <li data-rv>Cloverdale</li>
+      <li data-rv>Eureka</li>
     </ul>
     <p class="note" data-rv>Course dates vary by location. The office will help them find the closest one that fits their schedule.</p>
   </div>
@@ -666,7 +685,7 @@
 <!-- FAQ -->
 <section class="sec sec-soft sec-faq" id="faq" aria-labelledby="faq-h">
   <div class="wrap wrap-narrow">
-    <h2 class="h" id="faq-h">STRAIGHT ANSWERS</h2>
+    <h2 class="h" id="faq-h">Frequently Asked Questions</h2>
     <div class="faq-groups">
     <div class="faq-group faq-group-gift">
       <h3 class="faq-gh" data-rv>About the gift certificate</h3>
@@ -785,7 +804,7 @@
   <div class="wrap final-in">
     <div class="final-head">
       <svg class="dashes dashes-lg" viewBox="0 0 44 14" aria-hidden="true" data-rv="sweep"><path d="M8 1h34l-2.4 4.4H5.6zM2.4 8.6h26l-2.4 4.4H0z"/></svg>
-      <h2 class="final-h" id="final-h" data-words><span class="ln">YOU GIVE THE GIFT.</span> <span class="ln">WE TEACH THE RIDE.</span></h2>
+      <h2 class="final-h" id="final-h" data-words><span class="ln">You give the gift.</span> <span class="ln">We teach the ride.</span></h2>
     </div>
     <p class="final-sub" data-rv>Every level · Emailed as a PDF · From $425</p>
 
@@ -793,7 +812,7 @@
       <div class="cta">
         <div class="btn-box">
           <a class="btn btn-jump" href="#gifts" data-jump="final">
-            <span class="btn-label"><span class="btn-o">CHOOSE A GIFT CERTIFICATE</span></span>
+            <span class="btn-label"><span class="btn-o">Choose a Gift Certificate</span></span>
             <svg class="ico btn-arrow btn-arrow-up" aria-hidden="true"><use href="#i-down"/></svg>
           </a>
           <span class="btn-glow" aria-hidden="true"></span>
@@ -802,7 +821,7 @@
       <div class="cta">
         <div class="btn-box">
           <a class="btn" href="tel:+19253734802" data-product="basic" data-price="425" data-position="bottom">
-            <span class="btn-label"><span class="btn-k"><svg class="btn-bike" aria-hidden="true"><use href="#i-bike"/></svg>NEW RIDER OR UNDER 21</span><span class="btn-sep"> · </span><span class="btn-o">BASIC COURSE · $425</span></span>
+            <span class="btn-label"><span class="btn-k"><svg class="btn-bike" aria-hidden="true"><use href="#i-bike"/></svg>New Rider or Under 21</span><span class="btn-sep"> · </span><span class="btn-o">Basic Course · $425</span></span>
           </a>
           <span class="btn-glow" aria-hidden="true"></span>
         </div>

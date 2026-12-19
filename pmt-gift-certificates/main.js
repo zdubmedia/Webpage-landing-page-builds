@@ -287,21 +287,21 @@
     a.className = 'btn';
     a.innerHTML = '<span class="btn-label"><span class="btn-o"></span></span>';
     if (VARIANT === 'parent') {
-      strong.textContent = 'BASIC COURSE · $425';
+      strong.textContent = 'Basic Course · $425';
       txt.appendChild(strong);
       txt.appendChild(doc.createTextNode('Gift certificate, emailed as a PDF'));
       a.href = 'tel:' + (C.phoneTel || '+19253734802');
       a.setAttribute('data-product', 'basic');
       a.setAttribute('data-price', '425');
       a.setAttribute('data-position', 'sticky');
-      qs('.btn-o', a).textContent = 'BUY CERTIFICATE';
+      qs('.btn-o', a).textContent = 'Buy Certificate';
     } else {
-      strong.textContent = 'GIFT CERTIFICATES';
+      strong.textContent = 'Gift Certificates';
       txt.appendChild(strong);
       txt.appendChild(doc.createTextNode('Every level, from $425'));
       a.href = '#gifts';
       a.setAttribute('data-jump', 'sticky');
-      qs('.btn-o', a).textContent = 'SEE OPTIONS';
+      qs('.btn-o', a).textContent = 'See Options';
     }
     txt.style.margin = '0';
     bar.appendChild(txt);

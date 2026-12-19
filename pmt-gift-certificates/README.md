@@ -19,8 +19,8 @@ Plain HTML, CSS and one small JavaScript file. No build step.
 
 | Ad | Link to | What changes |
 |---|---|---|
-| Gift buyers | `/` | Hero: "THE GIFT THAT GETS THEM RIDING", button jumps to the certificates. |
-| Parents of riders under 21 | `/?for=parent` | Hero: "THEY WANT TO RIDE. START THEM RIGHT.", button buys the Basic course gift certificate, and the parents section moves up to right after the ratings strip. On phones the sticky bar buys the Basic course. |
+| Gift buyers | `/` | Hero: "The gift that gets them riding", button jumps to the certificates. |
+| Parents of riders under 21 | `/?for=parent` | Hero: "They want to ride. Start them right.", button buys the Basic course gift certificate, and the parents section moves up to right after the ratings strip. On phones the sticky bar buys the Basic course. |
 
 `?for=parents` and `?for=teen` work too. Everything else on the page is the same, so every course and package is on both versions.
 
@@ -92,6 +92,17 @@ Buy clicks carry `product` (`basic`, `intermediate`, `advanced`, `rider_essentia
   - Parents ad: the same, starting with `?for=parent&utm_source=meta...`
 - **Events Manager:** `InitiateCheckout` is the click to checkout. Make custom conversions by `variant` (gift / parent) to compare the two ads, and by `product` if you want to see which certificates people go for.
 - **Purchases** happen on SwipeSimple, so this page can't see them. Match them from PMT's SwipeSimple sales each week.
+
+## Look and feel (matches PMT's own site)
+
+Styled to read as an official PMT page, using what PMT's homepage and gift certificate page already use:
+
+- **Type:** Open Sans everywhere. Light body text, bold title-case headings ("Individual Courses", "Frequently Asked Questions"), mixed-case buttons ("Buy Certificate").
+- **Colors:** PMT navy header and footer, gold announcement bar under the header, orange buttons, orange-red section headings, PMT's light yellow for "Get Our Course Combos and Save!" on navy.
+- **Sections that mirror PMT's site:** the navy course combos band, the gray "4.9" Google reviews band with a faded range photo behind it, and the 7 locations as orange buttons (labels only, not links, so the page has no exits).
+- **Gift cards:** dashed outline and rounded corners, an echo of the dashed certificate cards on PMT's gift page.
+
+The colors live as variables at the top of `styles.css` (`--navy`, `--orange`, `--gold`, `--red`, `--gray`, `--sun`).
 
 ## Photos
 
