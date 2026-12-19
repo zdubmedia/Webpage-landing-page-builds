@@ -419,7 +419,7 @@
         if (el.getAttribute('data-anim') === 'cred') {
           var count = qs('[data-count]', el);
           var rate = qs('.cred-rate', el);
-          var target = parseInt(count.getAttribute('data-to'), 10) || 1250;
+          var target = parseInt(count.getAttribute('data-to'), 10) || 1300;
           /* stars fill first (5 x 120ms), then the count, then the rating */
           setTimeout(function () {
             countUp(count, target, 1400, function () { if (rate) rate.classList.add('is-in'); el.classList.add('cred-done'); });

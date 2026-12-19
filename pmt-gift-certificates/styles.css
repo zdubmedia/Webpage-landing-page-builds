@@ -383,7 +383,6 @@ html:not(.v-parent) [data-v="parent"]{display:none!important}
 .places{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
 .places li{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--off);border:1px solid var(--line);font-weight:700;color:var(--navy)}
 .places .ico{width:18px;height:18px;color:var(--orange);stroke-width:2}
-.places .places-more{padding-left:16px;background:none;border-style:dashed;color:var(--muted)}
 
 /* ---------- FAQ ---------- */
 .faq-groups{display:flex;flex-direction:column}

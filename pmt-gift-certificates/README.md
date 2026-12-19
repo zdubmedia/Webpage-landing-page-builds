@@ -113,11 +113,11 @@ Items marked `VERIFY` in `index.html` comments are things the page states that P
 4. **Advanced Level 1 and Level 2.** The $450 Advanced certificate is shown as Level 1, because that's the only way the package prices add up. The Advanced Level 2 price would let Ride to Mastery, Elite Rider and Peak Performance show a "Save $" badge (they show the number of courses for now).
 5. **How a recipient redeems the certificate.** The page says they call the office to book the course, date and location.
 6. **Expiration.** The page says certificates don't expire. California law generally bars expiration dates on gift certificates; PMT should confirm.
-7. **Locations:** the full list, and whether every certificate works at every location.
+7. **Locations:** the 7 locations come from PMT's homepage. Confirm every certificate (Intermediate and Advanced too) can be used at every location.
 8. **Advanced course bike:** own bike only, or can they rent?
 9. **Holiday timing:** office hours around Dec 24 and 25 (regular hours are Monday to Friday, 9 AM to 5 PM) and the last day to order for a certificate before Christmas. The page promises no Christmas delivery date, only "usually within 24 hours".
 10. **Reviews.** The four quotes are from experienced riders. Reviews from new riders, or from someone who received a PMT gift, would fit this page better.
-11. **1,250+ Google reviews / 4.9 stars:** confirm the numbers at launch.
+11. **Google rating:** PMT's homepage showed 4.9 stars and 1,306 Google reviews on Dec 19, 2026. The page says "1,300+". Update it as the count grows.
 12. Meta pixel ID and GA4 ID (or launch without them), plus the cookie notice above.
 
 Taken from PMT's Basic course and eRider pages (no longer open): the under-21 requirement, the under-18 photo ID and parent waiver rule, the bicycle requirement, course length (online class plus 10 hours of riding over two days), how the online class works and what it needs, the rule that it must be finished before the first riding session, graduation requirements, what happens if a rider doesn't pass, the DL389 arriving by mail within 10 business days, the M1 license steps, English-only classes and translators, rain or shine, office hours, training bike sizes, helmet sizes, the gear list, the own-motorcycle rules, the insurance discount wording and the Elite Rider and Peak Performance packages.
