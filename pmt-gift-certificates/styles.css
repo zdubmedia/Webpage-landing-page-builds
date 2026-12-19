@@ -542,6 +542,8 @@ details[open]:not(.is-closing) .pm::after{transform:rotate(0deg)}
   .gift-grid{grid-template-columns:repeat(3,1fr);gap:20px}
   .gift-grid .gift:last-child:nth-child(odd){grid-column:auto}
   .gift-grid .gift:last-child:nth-child(odd) .gift-media{aspect-ratio:16/10}
+  .gift-grid-duo{grid-template-columns:1fr 1fr;gap:24px}
+  .gift-grid-duo .gift-media{aspect-ratio:2/1}
 
   .parents-grid{grid-template-columns:1fr 440px;gap:56px;align-items:center}
   .parents-photo picture{aspect-ratio:4/5}

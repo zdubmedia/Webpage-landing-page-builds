@@ -7,15 +7,13 @@ window.PMT_GIFT_CONFIG = {
   // [CONFIRM] Paste each link between the quotes. While a link is empty, its buttons call the office instead,
   // so the page never dead-ends. Add ?debug=1 to the page URL to see which links are still missing.
   links: {
-    basic:              "", // Basic Course (MTC) · $425
-    intermediate:       "", // Intermediate Course (IRC) · $425
-    advanced:           "", // Advanced Course (ARC), Level 1 · $450
-    rider_essentials:   "", // Rider Essentials (Basic + Intermediate) · $765
-    throttle_up:        "", // Throttle Up, also called Triple Pack (Basic through Advanced, Level 1) · $1,170
-    ride_to_mastery:    "", // Ride to Mastery (Basic through Advanced, Level 2) · $1,575
-    control_confidence: "", // Control and Confidence (Intermediate + Advanced, Level 1) · $805
-    elite_rider:        "", // Elite Rider (Intermediate through Advanced, Level 2) · $1,190
-    peak_performance:   ""  // Peak Performance (Advanced, Level 1 + Advanced, Level 2) · $810
+    basic:              "", // "Basic" on PMT's gift page · Basic Course (MTC) · $425
+    intermediate:       "", // "Intermediate" · Intermediate Course (IRC) · $425
+    advanced:           "", // "Advanced courses" · Advanced Course (ARC), Level 1 · $450
+    rider_essentials:   "", // "Basic & intermediate" · Rider Essentials · $765
+    control_confidence: "", // "Intermediate & advanced" · Control and Confidence · $805
+    throttle_up:        "", // "Triple pack (basic thru advanced level 1)" · Throttle Up · $1,170
+    elite_rider:        ""  // "Elite rider (intermediate thru advanced level 2)" · Elite Rider · $1,190
   },
 
   // Off by default. If true, append the visitor's utm_* params to the checkout links.

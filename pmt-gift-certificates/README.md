@@ -36,7 +36,7 @@ links: {
 }
 ```
 
-To get a link: on pacificmotorcycletraining.com's gift certificate page, long-press (phone) or right-click (computer) the "Buy Certificate" button for that course and copy the link. The package names on this page follow PMT's course page (Rider Essentials, Throttle Up, Ride to Mastery, Control and Confidence, Elite Rider, Peak Performance). PMT's gift certificate page uses some older names: "Basic + Intermediate" is Rider Essentials, "Intermediate + Advanced" is Control and Confidence, "Triple Pack" is Throttle Up. Elite Rider and Peak Performance need their own checkout links from PMT. While a link is empty, its buttons call the office at (925) 373-4802 instead, so the page never dead-ends. Open the page with `?debug=1` to see a red note listing any links still missing.
+To get a link: on pacificmotorcycletraining.com's gift certificate page, long-press (phone) or right-click (computer) the "Buy Certificate" button for that course and copy the link. The page sells the same 7 certificates as PMT's gift certificate page, with the package names from PMT's course page: "Basic & intermediate" is Rider Essentials, "Intermediate & advanced" is Control and Confidence, "Triple pack" is Throttle Up, and "Elite rider" is Elite Rider. While a link is empty, its buttons call the office at (925) 373-4802 instead, so the page never dead-ends. Open the page with `?debug=1` to see a red note listing any links still missing.
 
 **Turn on tracking.** Paste the IDs:
 
@@ -83,7 +83,7 @@ Open the page with `?debug=1` on the end (for example `/?utm_source=test&debug=1
 | FAQ opened | none | `faq_open` |
 | Scroll 50% / 90% | none | `scroll_depth` |
 
-Buy clicks carry `product` (`basic`, `intermediate`, `advanced`, `rider_essentials`, `throttle_up`, `ride_to_mastery`, `control_confidence`, `elite_rider`, `peak_performance`), `content_name`, `value` (the certificate price), `currency` USD and `position` (`hero`, `card`, `parents`, `bottom`, `sticky`). Every event carries `variant` (`gift` or `parent`) plus the saved `utm_*` values and `fbclid`.
+Buy clicks carry `product` (`basic`, `intermediate`, `advanced`, `rider_essentials`, `control_confidence`, `throttle_up`, `elite_rider`), `content_name`, `value` (the certificate price), `currency` USD and `position` (`hero`, `card`, `parents`, `bottom`, `sticky`). Every event carries `variant` (`gift` or `parent`) plus the saved `utm_*` values and `fbclid`.
 
 ## Meta setup
 
@@ -119,9 +119,9 @@ Netlify, static site: no build command, publish directory is this folder. Sugges
 Items marked `VERIFY` in `index.html` comments are things the page states that PMT should confirm.
 
 1. **Basic course price for riders under 21.** PMT's course page lists the Basic course at $425 for 21 and over and $395 under 21. The gift certificate checkout is $425. The parents ad sends people to a $425 certificate, so PMT should say how this works (a $395 certificate, a credit at booking, or $425 for everyone). If a $395 checkout exists, the parent version should use it.
-2. **The 9 SwipeSimple checkout links** (see above), including links for Elite Rider ($1,190) and Peak Performance ($810), which aren't on PMT's gift certificate page. On that page the Elite Rider card opens the Ride to Mastery checkout ($1,575).
+2. **The 7 SwipeSimple checkout links** (see above). On PMT's gift certificate page, the Elite Rider button opened the $1,575 "Ride to Mastery (Basic through Advanced, Level 2)" checkout. This page sells Elite Rider at $1,190, so its link must open an Elite Rider checkout.
 3. **Throttle Up or Triple Pack.** PMT's course page says Throttle Up, its gift certificate page says Triple Pack. This page uses Throttle Up. Use whatever name the checkout shows.
-4. **Advanced Level 1 and Level 2.** The $450 Advanced certificate is shown as Level 1, because that's the only way the package prices add up. The Advanced Level 2 price would let Ride to Mastery, Elite Rider and Peak Performance show a "Save $" badge (they show the number of courses for now).
+4. **Advanced Level 1 and Level 2.** The $450 Advanced certificate is shown as Level 1, because that's the only way the package prices add up. The Advanced Level 2 price would let Elite Rider show a "Save $" badge (it shows the number of courses for now).
 5. **How a recipient redeems the certificate.** The page says they call the office to book the course, date and location.
 6. **Expiration.** The page says certificates don't expire. California law generally bars expiration dates on gift certificates; PMT should confirm.
 7. **Locations:** the 7 locations come from PMT's homepage. Confirm every certificate (Intermediate and Advanced too) can be used at every location.
@@ -131,6 +131,6 @@ Items marked `VERIFY` in `index.html` comments are things the page states that P
 11. **Google rating:** PMT's homepage showed 4.9 stars and 1,306 Google reviews on Dec 19, 2026. The page says "1,300+". Update it as the count grows.
 12. Meta pixel ID and GA4 ID (or launch without them), plus the cookie notice above.
 
-Taken from PMT's Basic course and eRider pages (no longer open): the under-21 requirement, the under-18 photo ID and parent waiver rule, the bicycle requirement, course length (online class plus 10 hours of riding over two days), how the online class works and what it needs, the rule that it must be finished before the first riding session, graduation requirements, what happens if a rider doesn't pass, the DL389 arriving by mail within 10 business days, the M1 license steps, English-only classes and translators, rain or shine, office hours, training bike sizes, helmet sizes, the gear list, the own-motorcycle rules, the insurance discount wording and the Elite Rider and Peak Performance packages.
+Taken from PMT's Basic course and eRider pages (no longer open): the under-21 requirement, the under-18 photo ID and parent waiver rule, the bicycle requirement, course length (online class plus 10 hours of riding over two days), how the online class works and what it needs, the rule that it must be finished before the first riding session, graduation requirements, what happens if a rider doesn't pass, the DL389 arriving by mail within 10 business days, the M1 license steps, English-only classes and translators, rain or shine, office hours, training bike sizes, helmet sizes, the gear list, the own-motorcycle rules, the insurance discount wording and the Elite Rider package.
 
 The FAQ has three groups: the gift, the Basic course, and parents of riders under 21. On the parents version (`?for=parent`) the parents group shows first.

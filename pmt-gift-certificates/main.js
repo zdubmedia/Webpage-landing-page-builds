@@ -24,17 +24,15 @@
   root.classList.add('js');
   root.classList.add(MOTION ? 'motion' : 'no-motion');
 
-  /* The 9 certificates. Keys match config.links and the buttons' data-product. */
+  /* The 7 certificates on PMT's gift certificate page. Keys match config.links and the buttons' data-product. */
   var PRODUCTS = {
     basic: 'Basic Course (MTC)',
     intermediate: 'Intermediate Course (IRC)',
     advanced: 'Advanced Course (ARC) Level 1',
     rider_essentials: 'Rider Essentials (Basic + Intermediate)',
     throttle_up: 'Throttle Up (Basic through Advanced L1)',
-    ride_to_mastery: 'Ride to Mastery (Basic through Advanced L2)',
     control_confidence: 'Control and Confidence (Intermediate + Advanced L1)',
-    elite_rider: 'Elite Rider (Intermediate through Advanced L2)',
-    peak_performance: 'Peak Performance (Advanced L1 + L2)'
+    elite_rider: 'Elite Rider (Intermediate through Advanced L2)'
   };
 
   /* =====================================================================
