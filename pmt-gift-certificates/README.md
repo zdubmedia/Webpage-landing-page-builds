@@ -20,23 +20,25 @@ Plain HTML, CSS and one small JavaScript file. No build step.
 | Ad | Link to | What changes |
 |---|---|---|
 | Gift buyers | `/` | Hero: "The gift that gets them riding", button jumps to the certificates. |
-| Parents of riders under 21 | `/?for=parent` | Hero: "They want to ride. Start them right.", button buys the Basic course gift certificate, and the parents section moves up to right after the ratings strip. On phones the sticky bar buys the Basic course. |
+| Parents of riders under 21 | `/?for=parent` | Hero: "They want to ride. Start them right." For now its button calls the office to buy the Basic course at the under-21 price ($395), see open item 1. The parents section moves up to right after the ratings strip. On phones the sticky bar calls the office too. |
 
 `?for=parents` and `?for=teen` work too. Everything else on the page is the same, so every course and package is on both versions.
 
 ## Common changes (all in `config.js`)
 
-**Add the checkout links.** Each "Buy Certificate" button opens a SwipeSimple checkout page. Paste each link between the quotes:
+**Checkout links.** All 7 are in (from PMT's gift certificate page, Dec 19, 2026). Each "Buy Certificate" button opens its SwipeSimple checkout page:
 
-```js
-links: {
-  basic:                 "https://swipesimple.com/links/...", // Basic Course (MTC) · $425
-  intermediate:          "", // Intermediate Course (IRC) · $425
-  ...
-}
-```
+| Card on this page | Name on PMT's gift page | Price | Link |
+|---|---|---|---|
+| Basic Course | Basic | $425 | `lnk_59acad0f` |
+| Intermediate Course | Intermediate | $425 | `lnk_2ee6ed62` |
+| Advanced Course (Level 1) | Advanced courses | $450 | `lnk_4b5ab4eb` |
+| Rider Essentials | Basic & intermediate | $765 | `lnk_ae0fc74e` |
+| Control and Confidence | Intermediate & advanced | $805 | `lnk_fc019123` |
+| Throttle Up | Triple pack | $1,170 | `lnk_717c07df` |
+| Ride to Mastery | Elite rider (its button opens Ride to Mastery) | $1,575 | `lnk_ba86023e` |
 
-To get a link: on pacificmotorcycletraining.com's gift certificate page, long-press (phone) or right-click (computer) the "Buy Certificate" button for that course and copy the link. The page sells the same 7 certificates as PMT's gift certificate page, with the package names from PMT's course page: "Basic & intermediate" is Rider Essentials, "Intermediate & advanced" is Control and Confidence, "Triple pack" is Throttle Up, and "Elite rider" is Elite Rider. While a link is empty, its buttons call the office at (925) 373-4802 instead, so the page never dead-ends. Open the page with `?debug=1` to see a red note listing any links still missing.
+To change one, paste the new link between its quotes in `config.js`. To get a link from PMT's gift certificate page: long-press (phone) or right-click (computer) its "Buy Certificate" button and copy the link. If a link is ever emptied, its buttons call the office at (925) 373-4802 instead, so the page never dead-ends. Open the page with `?debug=1` to see a red note listing any missing links.
 
 **Turn on tracking.** Paste the IDs:
 
@@ -83,7 +85,7 @@ Open the page with `?debug=1` on the end (for example `/?utm_source=test&debug=1
 | FAQ opened | none | `faq_open` |
 | Scroll 50% / 90% | none | `scroll_depth` |
 
-Buy clicks carry `product` (`basic`, `intermediate`, `advanced`, `rider_essentials`, `control_confidence`, `throttle_up`, `elite_rider`), `content_name`, `value` (the certificate price), `currency` USD and `position` (`hero`, `card`, `parents`, `bottom`, `sticky`). Every event carries `variant` (`gift` or `parent`) plus the saved `utm_*` values and `fbclid`.
+Buy clicks carry `product` (`basic`, `intermediate`, `advanced`, `rider_essentials`, `control_confidence`, `throttle_up`, `ride_to_mastery`), `content_name`, `value` (the certificate price), `currency` USD and `position` (`hero`, `card`, `parents`, `bottom`, `sticky`). Every event carries `variant` (`gift` or `parent`) plus the saved `utm_*` values and `fbclid`.
 
 ## Meta setup
 
@@ -118,10 +120,10 @@ Netlify, static site: no build command, publish directory is this folder. Sugges
 
 Items marked `VERIFY` in `index.html` comments are things the page states that PMT should confirm.
 
-1. **Basic course price for riders under 21.** PMT's course page lists the Basic course at $425 for 21 and over and $395 under 21. The gift certificate checkout is $425. The parents ad sends people to a $425 certificate, so PMT should say how this works (a $395 certificate, a credit at booking, or $425 for everyone). If a $395 checkout exists, the parent version should use it.
-2. **The 7 SwipeSimple checkout links** (see above). On PMT's gift certificate page, the Elite Rider button opened the $1,575 "Ride to Mastery (Basic through Advanced, Level 2)" checkout. This page sells Elite Rider at $1,190, so its link must open an Elite Rider checkout.
+1. **Basic course price for riders under 21.** PMT's course page lists the Basic course at $425 for 21 and over and $395 under 21, and the gift certificate checkout is $425. Zach is checking with Jill how an under-21 certificate is bought. **For now** (Dec 19, 2026), the parent version's hero button, the parents section button and the parent sticky bar call the office ("Call to Buy · $395"), and the Basic card tells under-21 buyers to call. If PMT has a $395 checkout link, those buttons can become buy buttons again; if it's $425 for everyone, the under-21 notes come out. Search `index.html` for `FOR NOW`.
+2. **Checkout pages.** All 7 links are in. Open each one once before launch to confirm the course name and price match its card. PMT's gift page labels one card "Elite rider", but its link opens Ride to Mastery ($1,575), so this page sells Ride to Mastery and not Elite Rider.
 3. **Throttle Up or Triple Pack.** PMT's course page says Throttle Up, its gift certificate page says Triple Pack. This page uses Throttle Up. Use whatever name the checkout shows.
-4. **Advanced Level 1 and Level 2.** The $450 Advanced certificate is shown as Level 1, because that's the only way the package prices add up. The Advanced Level 2 price would let Elite Rider show a "Save $" badge (it shows the number of courses for now).
+4. **Advanced Level 1 and Level 2.** The $450 Advanced certificate is shown as Level 1, because that's the only way the package prices add up. The Advanced Level 2 price would let Ride to Mastery show a "Save $" badge (it shows the number of courses for now).
 5. **How a recipient redeems the certificate.** The page says they call the office to book the course, date and location.
 6. **Expiration.** The page says certificates don't expire. California law generally bars expiration dates on gift certificates; PMT should confirm.
 7. **Locations:** the 7 locations come from PMT's homepage. Confirm every certificate (Intermediate and Advanced too) can be used at every location.
@@ -131,6 +133,6 @@ Items marked `VERIFY` in `index.html` comments are things the page states that P
 11. **Google rating:** PMT's homepage showed 4.9 stars and 1,306 Google reviews on Dec 19, 2026. The page says "1,300+". Update it as the count grows.
 12. Meta pixel ID and GA4 ID (or launch without them), plus the cookie notice above.
 
-Taken from PMT's Basic course and eRider pages (no longer open): the under-21 requirement, the under-18 photo ID and parent waiver rule, the bicycle requirement, course length (online class plus 10 hours of riding over two days), how the online class works and what it needs, the rule that it must be finished before the first riding session, graduation requirements, what happens if a rider doesn't pass, the DL389 arriving by mail within 10 business days, the M1 license steps, English-only classes and translators, rain or shine, office hours, training bike sizes, helmet sizes, the gear list, the own-motorcycle rules, the insurance discount wording and the Elite Rider package.
+Taken from PMT's Basic course and eRider pages (no longer open): the under-21 requirement, the under-18 photo ID and parent waiver rule, the bicycle requirement, course length (online class plus 10 hours of riding over two days), how the online class works and what it needs, the rule that it must be finished before the first riding session, graduation requirements, what happens if a rider doesn't pass, the DL389 arriving by mail within 10 business days, the M1 license steps, English-only classes and translators, rain or shine, office hours, training bike sizes, helmet sizes, the gear list, the own-motorcycle rules, the insurance discount wording.
 
 The FAQ has three groups: the gift, the Basic course, and parents of riders under 21. On the parents version (`?for=parent`) the parents group shows first.

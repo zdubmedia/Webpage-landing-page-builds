@@ -32,7 +32,7 @@
     rider_essentials: 'Rider Essentials (Basic + Intermediate)',
     throttle_up: 'Throttle Up (Basic through Advanced L1)',
     control_confidence: 'Control and Confidence (Intermediate + Advanced L1)',
-    elite_rider: 'Elite Rider (Intermediate through Advanced L2)'
+    ride_to_mastery: 'Ride to Mastery (Basic through Advanced L2)'
   };
 
   /* =====================================================================
@@ -273,7 +273,7 @@
   }
 
   /* Sticky bar on phones: shows only when no buy or jump button is on screen.
-     Gift version jumps to the certificates; parent version buys the Basic course. */
+     Gift version jumps to the certificates; parent version calls the office (under-21 price). */
   function initSticky() {
     if (C.stickyMobileCta !== true || !HAS_IO) return;
     var bar = doc.createElement('div');
@@ -285,14 +285,14 @@
     a.className = 'btn';
     a.innerHTML = '<span class="btn-label"><span class="btn-o"></span></span>';
     if (VARIANT === 'parent') {
-      strong.textContent = 'Basic Course · $425';
+      // For now riders under 21 buy by phone ($395); see the FOR NOW note in index.html.
+      strong.textContent = 'Under 21 · Basic Course $395';
       txt.appendChild(strong);
-      txt.appendChild(doc.createTextNode('Gift certificate, emailed as a PDF'));
+      txt.appendChild(doc.createTextNode('Call the office to buy'));
       a.href = 'tel:' + (C.phoneTel || '+19253734802');
-      a.setAttribute('data-product', 'basic');
-      a.setAttribute('data-price', '425');
+      a.setAttribute('data-track', 'phone');
       a.setAttribute('data-position', 'sticky');
-      qs('.btn-o', a).textContent = 'Buy Certificate';
+      qs('.btn-o', a).textContent = 'Call to Buy';
     } else {
       strong.textContent = 'Gift Certificates';
       txt.appendChild(strong);

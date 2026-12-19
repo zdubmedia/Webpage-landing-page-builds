@@ -4,16 +4,16 @@
 */
 window.PMT_GIFT_CONFIG = {
   // Checkout links (the SwipeSimple page each "Buy Certificate" button opens on pacificmotorcycletraining.com).
-  // [CONFIRM] Paste each link between the quotes. While a link is empty, its buttons call the office instead,
-  // so the page never dead-ends. Add ?debug=1 to the page URL to see which links are still missing.
+  // All 7 links come from PMT's gift certificate page (Dec 19, 2026). If a link is ever emptied, its buttons
+  // call the office instead, so the page never dead-ends. Add ?debug=1 to the page URL to see any missing links.
   links: {
-    basic:              "", // "Basic" on PMT's gift page · Basic Course (MTC) · $425
-    intermediate:       "", // "Intermediate" · Intermediate Course (IRC) · $425
-    advanced:           "", // "Advanced courses" · Advanced Course (ARC), Level 1 · $450
-    rider_essentials:   "", // "Basic & intermediate" · Rider Essentials · $765
-    control_confidence: "", // "Intermediate & advanced" · Control and Confidence · $805
-    throttle_up:        "", // "Triple pack (basic thru advanced level 1)" · Throttle Up · $1,170
-    elite_rider:        ""  // "Elite rider (intermediate thru advanced level 2)" · Elite Rider · $1,190
+    basic:              "https://swipesimple.com/links/lnk_59acad0f", // Basic Course (MTC) · $425
+    intermediate:       "https://swipesimple.com/links/lnk_2ee6ed62", // Intermediate Course (IRC) · $425
+    advanced:           "https://swipesimple.com/links/lnk_4b5ab4eb", // Advanced Course (ARC), Level 1 · $450
+    rider_essentials:   "https://swipesimple.com/links/lnk_ae0fc74e", // Rider Essentials, "Basic & intermediate" on PMT's gift page · $765
+    control_confidence: "https://swipesimple.com/links/lnk_fc019123", // Control and Confidence, "Intermediate & advanced" · $805
+    throttle_up:        "https://swipesimple.com/links/lnk_717c07df", // Throttle Up, "Triple pack" (Basic through Advanced, Level 1) · $1,170
+    ride_to_mastery:    "https://swipesimple.com/links/lnk_ba86023e"  // Ride to Mastery (Basic through Advanced, Level 2) · $1,575
   },
 
   // Off by default. If true, append the visitor's utm_* params to the checkout links.
